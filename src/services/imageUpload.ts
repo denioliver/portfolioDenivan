@@ -1,11 +1,12 @@
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
-import { storage, FIREBASE_UNAVAILABLE_MESSAGE } from './firebase';
+import { storage, firebaseReady, FIREBASE_UNAVAILABLE_MESSAGE } from './firebase';
 
 // Serviço para upload de imagens no Firebase Storage
 export class ImageUploadService {
 
   // Upload de imagem e retorna a URL pública
   static async uploadImage(file: File, folder: string = 'projects'): Promise<string> {
+    await firebaseReady;
     if (!storage) throw new Error(FIREBASE_UNAVAILABLE_MESSAGE);
     try {
       // Validar o arquivo
@@ -49,6 +50,7 @@ export class ImageUploadService {
 
   // Excluir imagem do Storage (usar quando deletar projeto)
   static async deleteImage(imageUrl: string): Promise<void> {
+    await firebaseReady;
     if (!storage) return;
     try {
       // Extrair o path da URL do Firebase

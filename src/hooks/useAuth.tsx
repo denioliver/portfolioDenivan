@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import type { User } from 'firebase/auth';
-import { auth } from '../services/firebase';
+import { auth, firebaseReady } from '../services/firebase';
 
 interface AuthContextType {
   user: User | null;
@@ -33,36 +33,47 @@ interface AuthProviderProps {
 export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [firebaseAvailable, setFirebaseAvailable] = useState(false);
 
   useEffect(() => {
     // Sem config do Firebase, auth é null e onAuthStateChanged(null) lança
     // TypeError, derrubando o app inteiro após o primeiro render (tela
-    // branca). Nesse caso seguimos sem usuário: público ok, admin off.
-    if (!auth) {
-      setUser(null);
-      setLoading(false);
-      return;
-    }
+    // branca). Aguardamos a inicialização (variáveis do build ou
+    // auto-configuração do Hosting) e, se ela falhar, seguimos sem
+    // usuário: público ok, admin off.
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
 
-    try {
-      const unsubscribe = onAuthStateChanged(auth, (user) => {
-        setUser(user);
+    firebaseReady.then((ready) => {
+      if (cancelled) return;
+      setFirebaseAvailable(ready && auth !== null);
+      if (!ready || !auth) {
+        setUser(null);
         setLoading(false);
-      });
+        return;
+      }
+      try {
+        unsubscribe = onAuthStateChanged(auth, (user) => {
+          setUser(user);
+          setLoading(false);
+        });
+      } catch (err) {
+        console.error('Erro ao observar estado de autenticação:', err);
+        setUser(null);
+        setLoading(false);
+      }
+    });
 
-      return () => unsubscribe();
-    } catch (err) {
-      console.error('Erro ao observar estado de autenticação:', err);
-      setUser(null);
-      setLoading(false);
-      return;
-    }
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
   }, []);
 
   const value = {
     user,
     loading,
-    firebaseAvailable: auth !== null,
+    firebaseAvailable,
   };
 
   return (

@@ -4,9 +4,10 @@ import {
   onAuthStateChanged,
 } from 'firebase/auth';
 import type { User } from 'firebase/auth';
-import { auth, FIREBASE_UNAVAILABLE_MESSAGE } from './firebase';
+import { auth, firebaseReady, FIREBASE_UNAVAILABLE_MESSAGE } from './firebase';
 
 export const signIn = async (email: string, password: string) => {
+  await firebaseReady;
   if (!auth) {
     throw new Error(FIREBASE_UNAVAILABLE_MESSAGE);
   }
@@ -15,18 +16,21 @@ export const signIn = async (email: string, password: string) => {
 };
 
 export const logout = async () => {
+  await firebaseReady;
   if (!auth) {
     return;
   }
   await signOut(auth);
 };
 
-export const getCurrentUser = (): Promise<User | null> => {
+export const getCurrentUser = async (): Promise<User | null> => {
+  await firebaseReady;
   if (!auth) {
-    return Promise.resolve(null);
+    return null;
   }
+  const currentAuth = auth;
   return new Promise((resolve) => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(currentAuth, (user) => {
       unsubscribe();
       resolve(user);
     });

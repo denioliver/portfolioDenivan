@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { signIn } from '../services/auth';
-import { isFirebaseConfigured, FIREBASE_UNAVAILABLE_MESSAGE } from '../services/firebase';
+import { firebaseReady, isFirebaseConfigured, FIREBASE_UNAVAILABLE_MESSAGE } from '../services/firebase';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { LanguageToggle } from '../components/LanguageToggle';
 import { useTheme } from '../contexts/ThemeContext';
@@ -271,7 +271,22 @@ export const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(isFirebaseConfigured ? '' : FIREBASE_UNAVAILABLE_MESSAGE);
+  const [error, setError] = useState('');
+
+  // A inicialização pode ser assíncrona (auto-configuração do Hosting
+  // quando o build saiu sem VITE_FIREBASE_*): só mostramos o aviso de
+  // indisponível se ela realmente falhar.
+  useEffect(() => {
+    let cancelled = false;
+    firebaseReady.then((ready) => {
+      if (!cancelled && !ready) {
+        setError(FIREBASE_UNAVAILABLE_MESSAGE);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const navigate = useNavigate();
   const { isDark, toggleTheme } = useTheme();
 
