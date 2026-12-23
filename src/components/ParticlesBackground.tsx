@@ -5,11 +5,12 @@ import { loadSlim } from "@tsparticles/slim";
 import styled from 'styled-components';
 import { particlesConfig } from '../utils/animations';
 
-// 🌌 Container para as partículas com posicionamento absoluto
+// 🌌 Container fixo cobrindo a viewport inteira, atrás de todas as seções.
+// As seções usam fundo translúcido para o efeito aparecer de forma
+// consistente na página toda, não só no hero.
 const ParticlesContainer = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: fixed;
+  inset: 0;
   width: 100%;
   height: 100%;
   z-index: 0;
@@ -41,6 +42,10 @@ export const ParticlesBackground = ({ id = "tsparticles" }: ParticlesBackgroundP
   const [initialized, setInitialized] = useState(false);
 
   useEffect(() => {
+    // Respeita quem prefere menos movimento: sem animação de fundo.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
     void initParticlesEngine(async (engine: Engine) => {
       await loadSlim(engine);
     }).then(() => setInitialized(true));

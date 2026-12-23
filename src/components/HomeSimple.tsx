@@ -1,13 +1,12 @@
 import styled, { keyframes } from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { AnimatedCube } from './AnimatedCube';
-import { ParticlesBackground } from './ParticlesBackground';
 
 const HomeContainer = styled.section`
   min-height: 100vh;
   display: flex;
   align-items: stretch;
-  background: ${({ theme }) => theme.colors.background};
+  background: color-mix(in srgb, ${({ theme }) => theme.colors.background} 82%, transparent);
   color: ${({ theme }) => theme.colors.text};
   font-family: 'Space Grotesk', 'Inter', sans-serif;
   position: relative;
@@ -513,9 +512,6 @@ export const HomeSimple = () => {
 
   return (
     <HomeContainer>
-      {/* 🌌 Fundo de partículas animadas */}
-      <ParticlesBackground />
-
       {/* 🎯 Cubo posicionado entre as seções no desktop */}
       <CubeContainer>
         <AnimatedCube />

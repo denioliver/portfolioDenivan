@@ -120,6 +120,9 @@ export const particlesConfig = {
   },
   fpsLimit: 120,
   interactivity: {
+    // Canvas fixo atrás do conteúdo (pointer-events: none): escuta o mouse
+    // na janela para o efeito de "empurrar" funcionar em todas as seções.
+    detectsOn: "window" as const,
     events: {
       onClick: {
         enable: true,

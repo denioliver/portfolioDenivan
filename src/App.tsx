@@ -9,6 +9,7 @@ import { AboutSimple } from './components/AboutSimple';
 import { ProjectsSimple } from './components/ProjectsSimple';
 import { ContactSimple } from './components/ContactSimple';
 import { Footer } from './components/Footer';
+import { ParticlesBackground } from './components/ParticlesBackground';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { AuthProvider } from './hooks/useAuth';
 import { ThemeContextProvider, useTheme } from './contexts/ThemeContext';
@@ -47,6 +48,8 @@ function AppContent() {
   // 🏠 Componente da página principal
   const HomePage = () => (
     <>
+      {/* 🌌 Fundo de partículas fixo atrás de todas as seções */}
+      <ParticlesBackground />
       <HeaderSimple />
       <main>
         <section id="home">

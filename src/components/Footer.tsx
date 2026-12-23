@@ -2,7 +2,8 @@ import styled from 'styled-components';
 
 const FooterContainer = styled.footer`
   padding: 2rem;
-  background: ${({ theme }) => theme.colors.background};
+  background: color-mix(in srgb, ${({ theme }) => theme.colors.background} 82%, transparent);
+  position: relative;
   border-top: 1px solid ${({ theme }) => theme.colors.border};
   color: ${({ theme }) => theme.colors.textSecondary};
 `;
@@ -53,6 +54,13 @@ export const Footer = () => (
           rel="noopener noreferrer"
         >
           GitHub
+        </FooterLink>
+        <FooterLink
+          href="https://wa.me/5575991489231"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
         </FooterLink>
       </FooterLinks>
     </FooterContent>

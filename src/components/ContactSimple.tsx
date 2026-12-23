@@ -3,12 +3,14 @@ import { useTranslation } from 'react-i18next';
 import logoGitHub from '../assets/logos/github.png';
 import logoLinkedIn from '../assets/logos/linkedin.png';
 import logoEmail from '../assets/logos/email.png';
+import logoWhatsApp from '../assets/logos/whatsapp.png';
 
 const ContactContainer = styled.section`
   min-height: 100vh;
   padding: 8rem 2rem 4rem;
-  background: ${({ theme }) => theme.colors.surface};
+  background: color-mix(in srgb, ${({ theme }) => theme.colors.surface} 82%, transparent);
   color: ${({ theme }) => theme.colors.text};
+  position: relative;
   transition: all 0.3s ease;
 `;
 
@@ -148,6 +150,12 @@ export const ContactSimple = () => {
       title: t('contact.info.location'),
       text: t('contact.info.locationValue'),
       action: undefined
+    },
+    {
+      icon: logoWhatsApp,
+      title: t('contact.info.whatsapp'),
+      text: '(75) 99148-9231',
+      action: () => window.open('https://wa.me/5575991489231', '_blank')
     }
   ];
 

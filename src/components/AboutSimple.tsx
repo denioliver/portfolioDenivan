@@ -5,7 +5,7 @@ import { ScrollReveal } from './ScrollReveal';
 const AboutContainer = styled.section`
   min-height: 100vh;
   padding: 8rem 2rem 4rem;
-  background: ${({ theme }) => theme.colors.surface};
+  background: color-mix(in srgb, ${({ theme }) => theme.colors.surface} 82%, transparent);
   color: ${({ theme }) => theme.colors.text};
   position: relative;
   transition: all 0.3s ease;
