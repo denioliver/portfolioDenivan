@@ -14,10 +14,13 @@
     "name": "Denivan Oliveira",
     "title": "Full Stack Developer",
     "subtitle": "Creating amazing digital experiences",
-    "description": "Expert in modern web development with React, TypeScript, Node.js and Firebase. I transform ideas into elegant and efficient digital solutions.",
+    "description": "I build complete web and mobile applications — from architecture to deployment and maintenance.",
+    "location": "Recife - PE · Remote (Brazil)",
+    "availability": "Available for a remote role · Full Stack Mid-level",
     "cta": {
       "projects": "View Projects",
-      "contact": "Let's talk!"
+      "contact": "Let's talk!",
+      "resume": "Download résumé"
     },
     "scroll": "Scroll down",
     "typewriter": [
@@ -28,12 +31,12 @@
       "Experience Creator"
     ],
     "cubeInteraction": {
-      "greeting": "Hey!",
+      "greeting": "Interact with the cube",
       "intro": "That cube over there isn't just decoration...",
       "instructions": {
-        "hover": "Hover to see it grow",
-        "doubleClick": "Double click for a surprise",
-        "drag": "Drag it around the screen"
+        "hover": "Hover to enlarge",
+        "doubleClick": "Double-click to activate the effect",
+        "drag": "Drag to move"
       },
       "tip": "Go ahead, try it!"
     }
@@ -42,7 +45,12 @@
     "title": "About Me",
     "subtitle": "Who I am and what I do",
     "greeting": "Hello! I'm Denivan",
-    "description": "I'm a full stack developer passionate about creating digital experiences that make a difference. With over 3 years of experience, I specialize in React, TypeScript and Node.js.",
+    "description": "Full Stack Developer, building web and mobile applications since 2023 with practical experience in production projects and systems since 2024. Co-founder of JouberTech, a software startup where I designed and architected Opera, a modular and white-label ERP (web, mobile and PWA) used by paying clients, with CRM, inventory, orders, finance, POS, access control and reports. I work with React, Next.js, React Native, TypeScript, Node.js and Firebase, from architecture design to deployment and maintenance. Full Stack training at Trybe (2024).",
+    "formationLabel": "Education",
+    "formation": "Full Stack Training — Trybe (2024)",
+    "locationLabel": "Location",
+    "location": "Recife - PE · Remote (Brazil)",
+    "skillsTitle": "Technologies & Tools",
     "passion": "My passion is transforming complex ideas into simple and intuitive interfaces, always focusing on user experience and code quality.",
     "approach": {
       "title": "My Approach",
@@ -80,7 +88,7 @@
       "ui": "UI/UX"
     },
     "cta": {
-      "demo": "View Demo",
+      "demo": "View Site",
       "code": "View Code"
     },
     "loading": "Loading projects...",
@@ -91,6 +99,7 @@
     "title": "Let's Talk",
     "subtitle": "Have a project in mind? Let's make it reality!",
     "form": {
+      "title": "Send a Message",
       "name": "Name",
       "namePlaceholder": "Your full name",
       "email": "Email",
@@ -107,9 +116,9 @@
       "description": "I'm always open to new opportunities and interesting conversations.",
       "email": "Email",
       "location": "Location",
-      "locationValue": "Brazil",
+      "locationValue": "Recife - PE · Remote (Brazil)",
       "availability": "Availability",
-      "availabilityValue": "Available for projects"
+      "availabilityValue": "Available for a remote role · Full Stack Mid-level"
     },
     "social": {
       "title": "Social Media",
@@ -118,7 +127,16 @@
       "twitter": "Twitter"
     },
     "success": "Message sent successfully!",
-    "error": "Error sending message. Please try again."
+    "error": "Error sending message. Please try again.",
+    "feedback": {
+      "title": "📝 Portfolio Feedback",
+      "subjectLabel": "What did you think of the portfolio?",
+      "subjectPlaceholder": "Design, features, projects...",
+      "messageLabel": "Your detailed feedback",
+      "messagePlaceholder": "Share your opinion, suggestions or constructive criticism about my portfolio...",
+      "submit": "Send Feedback 📨",
+      "success": "✨ Feedback sent successfully! Thank you so much for your opinion."
+    }
   },
   "login": {
     "title": "Admin Login",

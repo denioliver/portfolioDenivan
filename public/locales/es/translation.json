@@ -14,10 +14,13 @@
     "name": "Denivan Oliveira",
     "title": "Desarrollador Full Stack",
     "subtitle": "Creando experiencias digitales increíbles",
-    "description": "Experto en desarrollo web moderno con React, TypeScript, Node.js y Firebase. Transformo ideas en soluciones digitales elegantes y eficientes.",
+    "description": "Construyo aplicaciones web y mobile completas — desde la arquitectura hasta el despliegue y mantenimiento.",
+    "location": "Recife - PE · Remoto (Brasil)",
+    "availability": "Disponible para trabajo remoto · Full Stack Mid-level",
     "cta": {
       "projects": "Ver Proyectos",
-      "contact": "¡Hablemos!"
+      "contact": "¡Hablemos!",
+      "resume": "Descargar currículum"
     },
     "scroll": "Desplazarse hacia abajo",
     "typewriter": [
@@ -28,12 +31,12 @@
       "Creador de Experiencias"
     ],
     "cubeInteraction": {
-      "greeting": "¡Oye!",
+      "greeting": "Interactúa con el cubo",
       "intro": "Ese cubo ahí no es solo decoración...",
       "instructions": {
-        "hover": "Pasa el ratón para verlo crecer",
-        "doubleClick": "Haz doble clic para una sorpresa",
-        "drag": "Arrástralo por la pantalla"
+        "hover": "Pasa el ratón para aumentar",
+        "doubleClick": "Haz doble clic para activar el efecto",
+        "drag": "Arrastra para mover"
       },
       "tip": "¡Vamos, pruébalo!"
     }
@@ -42,7 +45,12 @@
     "title": "Acerca de Mí",
     "subtitle": "Quién soy y qué hago",
     "greeting": "¡Hola! Soy Denivan",
-    "description": "Soy un desarrollador full stack apasionado por crear experiencias digitales que marquen la diferencia. Con más de 3 años de experiencia, me especializo en React, TypeScript y Node.js.",
+    "description": "Desarrollador Full Stack, creando aplicaciones web y mobile desde 2023 con experiencia práctica en proyectos y sistemas en producción desde 2024. Cofundador de JouberTech, startup de software donde concebí y arquitecté Opera, un ERP modular y white-label (web, mobile y PWA) utilizado por clientes pagadores, con CRM, inventario, pedidos, finanzas, PDV, control de acceso y reportes. Trabajo con React, Next.js, React Native, TypeScript, Node.js y Firebase, desde el diseño de arquitectura hasta el despliegue y mantenimiento. Formación Full Stack en Trybe (2024).",
+    "formationLabel": "Formación",
+    "formation": "Formación Full Stack — Trybe (2024)",
+    "locationLabel": "Ubicación",
+    "location": "Recife - PE · Remoto (Brasil)",
+    "skillsTitle": "Tecnologías y Herramientas",
     "passion": "Mi pasión es transformar ideas complejas en interfaces simples e intuitivas, siempre enfocándome en la experiencia del usuario y la calidad del código.",
     "approach": {
       "title": "Mi Enfoque",
@@ -80,7 +88,7 @@
       "ui": "UI/UX"
     },
     "cta": {
-      "demo": "Ver Demo",
+      "demo": "Ver Sitio",
       "code": "Ver Código"
     },
     "loading": "Cargando proyectos...",
@@ -91,6 +99,7 @@
     "title": "Hablemos",
     "subtitle": "¿Tienes un proyecto en mente? ¡Hagámoslo realidad!",
     "form": {
+      "title": "Enviar un Mensaje",
       "name": "Nombre",
       "namePlaceholder": "Tu nombre completo",
       "email": "Email",
@@ -107,9 +116,9 @@
       "description": "Siempre estoy abierto a nuevas oportunidades y conversaciones interesantes.",
       "email": "Email",
       "location": "Ubicación",
-      "locationValue": "Brasil",
+      "locationValue": "Recife - PE · Remoto (Brasil)",
       "availability": "Disponibilidad",
-      "availabilityValue": "Disponible para proyectos"
+      "availabilityValue": "Disponible para trabajo remoto · Full Stack Mid-level"
     },
     "social": {
       "title": "Redes Sociales",
@@ -118,7 +127,16 @@
       "twitter": "Twitter"
     },
     "success": "¡Mensaje enviado con éxito!",
-    "error": "Error al enviar el mensaje. Inténtalo de nuevo."
+    "error": "Error al enviar el mensaje. Inténtalo de nuevo.",
+    "feedback": {
+      "title": "📝 Feedback del Portafolio",
+      "subjectLabel": "¿Qué te pareció el portafolio?",
+      "subjectPlaceholder": "Diseño, funcionalidades, proyectos...",
+      "messageLabel": "Tu feedback detallado",
+      "messagePlaceholder": "Comparte tu opinión, sugerencias o críticas constructivas sobre mi portafolio...",
+      "submit": "Enviar Feedback 📨",
+      "success": "✨ ¡Feedback enviado con éxito! Muchas gracias por tu opinión."
+    }
   },
   "login": {
     "title": "Acceso Admin",

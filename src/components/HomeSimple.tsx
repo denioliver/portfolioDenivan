@@ -417,11 +417,11 @@ export const HomeSimple = () => {
   const { t } = useTranslation();
   const resumePath = '/curriculo.pdf';
 
-  // 🎯 Scroll suave para a seção de contato
-  const scrollToContact = () => {
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({
+  // 🎯 Scroll suave para a seção de projetos
+  const scrollToProjects = () => {
+    const projectsSection = document.getElementById('projects');
+    if (projectsSection) {
+      projectsSection.scrollIntoView({
         behavior: 'smooth',
         block: 'start'
       });
@@ -449,7 +449,7 @@ export const HomeSimple = () => {
         <Location>{t('home.location')}</Location>
         <AvailabilityBadge>{t('home.availability')}</AvailabilityBadge>
         <CTAContainer>
-          <Button onClick={scrollToContact}>{t('home.cta.contact')}</Button>
+          <Button onClick={scrollToProjects}>{t('home.cta.projects')}</Button>
           <ResumeLink
             href={resumePath}
             download="CV_Denivan_Oliveira_FullStack.pdf"

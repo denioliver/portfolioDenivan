@@ -12,12 +12,15 @@
   "home": {
     "greeting": "Olá, eu sou",
     "name": "Denivan Oliveira",
-    "title": "Desenvolvedor Full Stack",
+    "title": "Desenvolvedor Full Stack — React · Next.js · React Native · TypeScript · Node.js",
     "subtitle": "Criando experiências digitais incríveis",
-    "description": "Especialista em desenvolvimento web moderno com React, TypeScript, Node.js e Firebase. Transformo ideias em soluções digitais elegantes e eficientes.",
+    "description": "Construo aplicações web e mobile completas — da arquitetura ao deploy e à manutenção.",
+    "location": "Recife - PE · Remoto (Brasil)",
+    "availability": "Disponível para vaga remota · Full Stack Pleno",
     "cta": {
       "projects": "Ver Projetos",
-      "contact": "Vamos conversar!"
+      "contact": "Entrar em contato",
+      "resume": "Baixar currículo"
     },
     "scroll": "Rolar para baixo",
     "typewriter": [
@@ -28,12 +31,12 @@
       "Criador de Experiências"
     ],
     "cubeInteraction": {
-      "greeting": "Psiu!",
+      "greeting": "Interaja com o cubo",
       "intro": "Esse cubo ali não é só decoração...",
       "instructions": {
-        "hover": "Passe o mouse pra ver ele crescer",
-        "doubleClick": "Dê 2 cliques pra uma surpresa",
-        "drag": "Arraste ele pela tela"
+        "hover": "Passe o mouse para aumentar",
+        "doubleClick": "Clique duas vezes para ativar o efeito",
+        "drag": "Arraste para mover"
       },
       "tip": "Vai, experimenta!"
     }
@@ -42,7 +45,12 @@
     "title": "Sobre Mim",
     "subtitle": "Quem sou eu e o que faço",
     "greeting": "Olá! Eu sou o Denivan",
-    "description": "Sou um desenvolvedor full stack apaixonado por criar experiências digitais que fazem a diferença. Com mais de 3 anos de experiência, especializo-me em React, TypeScript e Node.js.",
+    "description": "Desenvolvedor Full Stack, desenvolvendo aplicações web e mobile desde 2023 e com experiência prática em projetos e sistemas em produção desde 2024. Cofundador da JouberTech, startup de software, onde concebi e arquitetei o Opera, um ERP modular e white-label (web, mobile e PWA) em uso por clientes pagantes, com CRM, estoque, pedidos, financeiro, PDV, controle de acesso e relatórios. Trabalho com React, Next.js, React Native, TypeScript, Node.js e Firebase, do desenho da arquitetura ao deploy e à manutenção. Formação Full Stack pela Trybe (2024).",
+    "formationLabel": "Formação",
+    "formation": "Formação Full Stack — Trybe (2024)",
+    "locationLabel": "Localização",
+    "location": "Recife - PE · Remoto (Brasil)",
+    "skillsTitle": "Tecnologias & Ferramentas",
     "passion": "Minha paixão é transformar ideias complexas em interfaces simples e intuitivas, sempre focando na experiência do usuário e na qualidade do código.",
     "approach": {
       "title": "Minha Abordagem",
@@ -80,7 +88,7 @@
       "ui": "UI/UX"
     },
     "cta": {
-      "demo": "Ver Demo",
+      "demo": "Ver Site",
       "code": "Ver Código"
     },
     "loading": "Carregando projetos...",
@@ -91,6 +99,7 @@
     "title": "Vamos Conversar",
     "subtitle": "Tem um projeto em mente? Vamos torná-lo realidade!",
     "form": {
+      "title": "Envie uma Mensagem",
       "name": "Nome",
       "namePlaceholder": "Seu nome completo",
       "email": "Email",
@@ -118,7 +127,16 @@
       "twitter": "Twitter"
     },
     "success": "Mensagem enviada com sucesso!",
-    "error": "Erro ao enviar mensagem. Tente novamente."
+    "error": "Erro ao enviar mensagem. Tente novamente.",
+    "feedback": {
+      "title": "📝 Feedback do Portfólio",
+      "subjectLabel": "O que achou do portfólio?",
+      "subjectPlaceholder": "Design, funcionalidades, projetos...",
+      "messageLabel": "Seu feedback detalhado",
+      "messagePlaceholder": "Compartilhe sua opinião, sugestões ou críticas construtivas sobre meu portfólio...",
+      "submit": "Enviar Feedback 📨",
+      "success": "✨ Feedback enviado com sucesso! Muito obrigado pela sua opinião."
+    }
   },
   "login": {
     "title": "Admin Login",

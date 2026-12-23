@@ -19,7 +19,8 @@
     "availability": "Available for a remote role · Full Stack Mid-level",
     "cta": {
       "projects": "View Projects",
-      "contact": "Let's talk!"
+      "contact": "Let's talk!",
+      "resume": "Download résumé"
     },
     "scroll": "Scroll down",
     "typewriter": [
@@ -115,9 +116,9 @@
       "description": "I'm always open to new opportunities and interesting conversations.",
       "email": "Email",
       "location": "Location",
-      "locationValue": "Brazil",
+      "locationValue": "Recife - PE · Remote (Brazil)",
       "availability": "Availability",
-      "availabilityValue": "Available for projects"
+      "availabilityValue": "Available for a remote role · Full Stack Mid-level"
     },
     "social": {
       "title": "Social Media",

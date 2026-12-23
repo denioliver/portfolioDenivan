@@ -19,7 +19,8 @@
     "availability": "Disponible para trabajo remoto · Full Stack Mid-level",
     "cta": {
       "projects": "Ver Proyectos",
-      "contact": "¡Hablemos!"
+      "contact": "¡Hablemos!",
+      "resume": "Descargar currículum"
     },
     "scroll": "Desplazarse hacia abajo",
     "typewriter": [
@@ -115,9 +116,9 @@
       "description": "Siempre estoy abierto a nuevas oportunidades y conversaciones interesantes.",
       "email": "Email",
       "location": "Ubicación",
-      "locationValue": "Brasil",
+      "locationValue": "Recife - PE · Remoto (Brasil)",
       "availability": "Disponibilidad",
-      "availabilityValue": "Disponible para proyectos"
+      "availabilityValue": "Disponible para trabajo remoto · Full Stack Mid-level"
     },
     "social": {
       "title": "Redes Sociales",

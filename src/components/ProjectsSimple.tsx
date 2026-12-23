@@ -192,6 +192,55 @@ const isDeadProjectUrl = (url?: string) => {
   return DEAD_PROJECT_URLS.has(normalizedUrl);
 };
 
+// Fallback exibido se o Firestore estiver indisponível (ex.: build sem as
+// variáveis VITE_FIREBASE_*): a grade nunca fica vazia nem com link morto.
+// Links conferidos em 2026-12-23; o site do Guard (Railway) retornava 404,
+// por isso entra só o repositório. Projetos cadastrados pelo admin (Opera,
+// Nuvian) aparecem normalmente quando o Firestore responde.
+const FALLBACK_PROJECTS: Project[] = [
+  {
+    id: 'fallback-mini-crm',
+    title: 'Mini CRM',
+    description: PROJECT_PRESENTATION['mini crm'].description,
+    image: '',
+    type: 'web',
+    technologies: PROJECT_PRESENTATION['mini crm'].stack,
+    liveUrl: 'https://denioliver.github.io/Mini-CRM---Sistema-de-Gestao-de-Leads-/',
+    githubUrl: 'https://github.com/denioliver/Mini-CRM---Sistema-de-Gestao-de-Leads-',
+    order: 1,
+  },
+  {
+    id: 'fallback-guard',
+    title: 'Guard - gerenciador de contatos',
+    description: PROJECT_PRESENTATION['guard gerenciador de contatos'].description,
+    image: '',
+    type: 'web',
+    technologies: PROJECT_PRESENTATION['guard gerenciador de contatos'].stack,
+    githubUrl: 'https://github.com/denioliver/Guard---Gerenciador-de-Contatos',
+    order: 2,
+  },
+  {
+    id: 'fallback-nick-festas',
+    title: 'Catálogo Nick Festas – Catálogo de Produtos',
+    description: PROJECT_PRESENTATION['catalogo nick festas catalogo de produtos'].description,
+    image: '',
+    type: 'web',
+    technologies: PROJECT_PRESENTATION['catalogo nick festas catalogo de produtos'].stack,
+    liveUrl: 'https://nickfestas.surge.sh/',
+    order: 3,
+  },
+  {
+    id: 'fallback-tatuagem',
+    title: 'Sistema de Agendamento para Estúdio de Tatuagem',
+    description: PROJECT_PRESENTATION['sistema de agendamento para estudio de tatuagem'].description,
+    image: '',
+    type: 'web',
+    technologies: PROJECT_PRESENTATION['sistema de agendamento para estudio de tatuagem'].stack,
+    liveUrl: 'https://denitattoodb.web.app/',
+    order: 4,
+  },
+];
+
 const normalizeTitle = (title: string) =>
   title
     .normalize('NFD')
@@ -223,10 +272,10 @@ export const ProjectsSimple = () => {
       setLoading(true);
       setError(null);
       const projectsData = await getProjects();
-      setProjects(projectsData);
+      setProjects(projectsData.length > 0 ? projectsData : FALLBACK_PROJECTS);
     } catch (err) {
-      console.error('Erro ao carregar projetos:', err);
-      setError(t('projects.error'));
+      console.error('Erro ao carregar projetos, usando fallback local:', err);
+      setProjects(FALLBACK_PROJECTS);
     } finally {
       setLoading(false);
     }
