@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { signIn } from '../services/auth';
+import { isFirebaseConfigured, FIREBASE_UNAVAILABLE_MESSAGE } from '../services/firebase';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { LanguageToggle } from '../components/LanguageToggle';
 import { useTheme } from '../contexts/ThemeContext';
@@ -270,7 +271,7 @@ export const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(isFirebaseConfigured ? '' : FIREBASE_UNAVAILABLE_MESSAGE);
   const navigate = useNavigate();
   const { isDark, toggleTheme } = useTheme();
 
@@ -287,7 +288,10 @@ export const Login = () => {
       console.error('Erro no login:', error);
 
       // Tratamento de erros específicos do Firebase
-      const firebaseError = error as { code?: string };
+      const firebaseError = error as { code?: string; message?: string };
+      if (!isFirebaseConfigured) {
+        setError(FIREBASE_UNAVAILABLE_MESSAGE);
+      } else
       if (firebaseError.code === 'auth/user-not-found') {
         setError('Usuário não encontrado.');
       } else if (firebaseError.code === 'auth/wrong-password') {

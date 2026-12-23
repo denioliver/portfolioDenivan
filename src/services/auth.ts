@@ -4,26 +4,27 @@ import {
   onAuthStateChanged,
 } from 'firebase/auth';
 import type { User } from 'firebase/auth';
-import { auth } from './firebase';
+import { auth, FIREBASE_UNAVAILABLE_MESSAGE } from './firebase';
 
 export const signIn = async (email: string, password: string) => {
-  try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-    return result.user;
-  } catch (error) {
-    throw error;
+  if (!auth) {
+    throw new Error(FIREBASE_UNAVAILABLE_MESSAGE);
   }
+  const result = await signInWithEmailAndPassword(auth, email, password);
+  return result.user;
 };
 
 export const logout = async () => {
-  try {
-    await signOut(auth);
-  } catch (error) {
-    throw error;
+  if (!auth) {
+    return;
   }
+  await signOut(auth);
 };
 
 export const getCurrentUser = (): Promise<User | null> => {
+  if (!auth) {
+    return Promise.resolve(null);
+  }
   return new Promise((resolve) => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       unsubscribe();

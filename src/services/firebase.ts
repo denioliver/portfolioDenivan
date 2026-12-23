@@ -40,5 +40,16 @@ if (hasValidApiKey) {
   console.warn('⚠️ Firebase não inicializado: chave de API ausente ou inválida. Recursos (auth/firestore/storage) desativados.');
 }
 
+// true somente quando o Firebase inicializou de verdade. Builds sem as
+// variáveis VITE_FIREBASE_* (ex.: GitHub Actions sem secrets configurados)
+// ficam com auth/db/storage nulos: a parte pública do site deve renderizar
+// normalmente e só o admin/login fica indisponível. NUNCA chamar funções do
+// Firebase (onAuthStateChanged, collection, ref...) sem checar isto antes —
+// passar null lança TypeError e derruba o React inteiro (tela branca).
+export const isFirebaseConfigured = app !== null && auth !== null && db !== null;
+
+export const FIREBASE_UNAVAILABLE_MESSAGE =
+  'Admin indisponível neste deploy: o Firebase não foi configurado (variáveis VITE_FIREBASE_* ausentes no build). A parte pública do portfólio segue funcionando.';
+
 export { auth, db, storage };
 export default app;

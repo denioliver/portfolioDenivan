@@ -10,7 +10,15 @@ import {
   query,
   Timestamp,
 } from 'firebase/firestore';
-import { db } from './firebase';
+import { db, FIREBASE_UNAVAILABLE_MESSAGE } from './firebase';
+
+// Sem config do Firebase (build sem VITE_FIREBASE_*), db é null e qualquer
+// chamada do Firestore lança. Leituras públicas retornam vazio (a grade usa
+// o fallback local); escritas/admin lançam erro claro.
+const requireDb = () => {
+  if (!db) throw new Error(FIREBASE_UNAVAILABLE_MESSAGE);
+  return db;
+};
 
 export interface Project {
   id?: string;
@@ -43,7 +51,7 @@ const PROJECTS_COLLECTION = 'projects';
 const FEEDBACKS_COLLECTION = 'feedbacks';
 
 export const addProject = async (project: Omit<Project, 'id'>) => {
-  const docRef = await addDoc(collection(db, PROJECTS_COLLECTION), {
+  const docRef = await addDoc(collection(requireDb(), PROJECTS_COLLECTION), {
     ...project,
     createdAt: new Date(),
   });
@@ -51,8 +59,9 @@ export const addProject = async (project: Omit<Project, 'id'>) => {
 };
 
 export const getProjects = async (): Promise<Project[]> => {
+  if (!db) return [];
   const q = query(
-    collection(db, PROJECTS_COLLECTION),
+    collection(requireDb(), PROJECTS_COLLECTION),
     orderBy('createdAt', 'desc')
   );
   const querySnapshot = await getDocs(q);
@@ -69,7 +78,7 @@ export const getProjects = async (): Promise<Project[]> => {
 };
 
 export const getProject = async (id: string): Promise<Project | null> => {
-  const docRef = doc(db, PROJECTS_COLLECTION, id);
+  const docRef = doc(requireDb(), PROJECTS_COLLECTION, id);
   const docSnap = await getDoc(docRef);
 
   if (docSnap.exists()) {
@@ -83,18 +92,18 @@ export const getProject = async (id: string): Promise<Project | null> => {
 };
 
 export const updateProject = async (id: string, project: Partial<Project>) => {
-  const docRef = doc(db, PROJECTS_COLLECTION, id);
+  const docRef = doc(requireDb(), PROJECTS_COLLECTION, id);
   await updateDoc(docRef, project);
 };
 
 export const deleteProject = async (id: string) => {
-  const docRef = doc(db, PROJECTS_COLLECTION, id);
+  const docRef = doc(requireDb(), PROJECTS_COLLECTION, id);
   await deleteDoc(docRef);
 };
 
 // Funções para Feedbacks
 export const addFeedback = async (feedback: Omit<Feedback, 'id'>) => {
-  const docRef = await addDoc(collection(db, FEEDBACKS_COLLECTION), {
+  const docRef = await addDoc(collection(requireDb(), FEEDBACKS_COLLECTION), {
     ...feedback,
     createdAt: new Date(),
   });
@@ -102,8 +111,9 @@ export const addFeedback = async (feedback: Omit<Feedback, 'id'>) => {
 };
 
 export const getFeedbacks = async (): Promise<Feedback[]> => {
+  if (!db) return [];
   const q = query(
-    collection(db, FEEDBACKS_COLLECTION),
+    collection(requireDb(), FEEDBACKS_COLLECTION),
     orderBy('createdAt', 'desc')
   );
   const querySnapshot = await getDocs(q);
@@ -120,6 +130,6 @@ export const getFeedbacks = async (): Promise<Feedback[]> => {
 };
 
 export const deleteFeedback = async (id: string) => {
-  const docRef = doc(db, FEEDBACKS_COLLECTION, id);
+  const docRef = doc(requireDb(), FEEDBACKS_COLLECTION, id);
   await deleteDoc(docRef);
 };
