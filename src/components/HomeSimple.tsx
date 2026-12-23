@@ -146,8 +146,9 @@ const pulse = keyframes`
 `;
 
 const InteractionText = styled.div`
-  max-width: 310px;
-  padding: 2rem;
+  width: 100%;
+  max-width: 340px;
+  padding: 1.75rem 1.5rem;
   color: ${({ theme }) => theme.colors.textSecondary};
   font-family: 'Poppins', sans-serif;
   font-size: 1rem;
@@ -155,48 +156,130 @@ const InteractionText = styled.div`
   text-align: center;
   position: relative;
   z-index: 2;
+  background: ${({ theme }) => theme.colors.card}cc;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 24px;
+  box-shadow: 0 24px 60px ${({ theme }) => theme.colors.shadow};
+  backdrop-filter: blur(14px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      ${({ theme }) => theme.colors.primary}66,
+      ${({ theme }) => theme.colors.secondary}44,
+      ${({ theme }) => theme.colors.accent}55
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
 
   strong {
-    display: block;
-    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-bottom: 1.25rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  strong .cube-emoji {
+    font-size: 1.45rem;
+    line-height: 1;
+    filter: drop-shadow(0 4px 10px ${({ theme }) => theme.colors.primary}55);
+  }
+
+  strong .cube-title {
     background: linear-gradient(90deg, ${({ theme }) => theme.colors.primary}, ${({ theme }) => theme.colors.secondary}, ${({ theme }) => theme.colors.accent});
     background-size: 200% 200%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.15rem;
-    font-weight: 800;
     animation: ${gradientShift} 5s ease infinite;
   }
 
-  span {
-    display: block;
-    margin-top: 0.75rem;
-    font-weight: 600;
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-    &::before {
-      content: '';
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      margin-right: 0.65rem;
-      border-radius: 50%;
-      vertical-align: 0.08em;
-      box-shadow: 0 0 12px currentColor;
+  small {
+    display: block;
+    margin-top: 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: ${({ theme }) => theme.colors.textSecondary};
+  }
+
+  @media (max-width: 480px) {
+    max-width: 100%;
+    padding: 1.4rem 1.1rem;
+    border-radius: 20px;
+
+    strong {
+      font-size: 1.15rem;
     }
   }
+`;
 
-  span:nth-child(2) {
-    color: ${({ theme }) => theme.colors.primary};
+const InteractionItem = styled.li<{ $tone: 'primary' | 'secondary' | 'accent' }>`
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: ${({ theme }) => theme.colors.text};
+  background: ${({ theme, $tone }) => theme.colors[$tone]}14;
+  border: 1px solid ${({ theme, $tone }) => theme.colors[$tone]}38;
+  border-radius: 16px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: ${({ theme, $tone }) => theme.colors[$tone]}80;
+    box-shadow: 0 12px 28px ${({ theme, $tone }) => theme.colors[$tone]}26;
   }
 
-  span:nth-child(3) {
-    color: ${({ theme }) => theme.colors.secondary};
+  @media (max-width: 480px) {
+    padding: 0.7rem 0.85rem;
+    font-size: 0.92rem;
   }
+`;
 
-  span:nth-child(4) {
-    color: ${({ theme }) => theme.colors.accent};
+const EmojiBadge = styled.span<{ $tone: 'primary' | 'secondary' | 'accent' }>`
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.35rem;
+  line-height: 1;
+  border-radius: 50%;
+  background: ${({ theme, $tone }) => theme.colors[$tone]}22;
+  border: 1px solid ${({ theme, $tone }) => theme.colors[$tone]}55;
+  box-shadow: 0 0 18px ${({ theme, $tone }) => theme.colors[$tone]}33;
+
+  @media (max-width: 480px) {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
   }
 `;
 
@@ -461,10 +544,25 @@ export const HomeSimple = () => {
 
       <RightSection>
         <InteractionText>
-          <strong>{t('home.cubeInteraction.greeting')}</strong>
-          <span>{t('home.cubeInteraction.instructions.hover')}</span>
-          <span>{t('home.cubeInteraction.instructions.drag')}</span>
-          <span>{t('home.cubeInteraction.instructions.doubleClick')}</span>
+          <strong>
+            <span className="cube-emoji" aria-hidden="true">🧊</span>
+            <span className="cube-title">{t('home.cubeInteraction.greeting')}</span>
+          </strong>
+          <ul>
+            <InteractionItem $tone="primary">
+              <EmojiBadge $tone="primary" aria-hidden="true">🖱️</EmojiBadge>
+              <span>{t('home.cubeInteraction.instructions.hover')}</span>
+            </InteractionItem>
+            <InteractionItem $tone="secondary">
+              <EmojiBadge $tone="secondary" aria-hidden="true">✋</EmojiBadge>
+              <span>{t('home.cubeInteraction.instructions.drag')}</span>
+            </InteractionItem>
+            <InteractionItem $tone="accent">
+              <EmojiBadge $tone="accent" aria-hidden="true">✨</EmojiBadge>
+              <span>{t('home.cubeInteraction.instructions.doubleClick')}</span>
+            </InteractionItem>
+          </ul>
+          <small>🚀 {t('home.cubeInteraction.tip')}</small>
         </InteractionText>
       </RightSection>
     </HomeContainer>
