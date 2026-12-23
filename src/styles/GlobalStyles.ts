@@ -82,6 +82,11 @@ export const GlobalStyles = createGlobalStyle<{ theme: Theme }>`
     &:hover {
       color: ${({ theme }) => theme.colors.primary};
     }
+
+    :focus-visible {
+      outline: 3px solid ${({ theme }) => theme.colors.primary};
+      outline-offset: 3px;
+    }
   }
 
   button {

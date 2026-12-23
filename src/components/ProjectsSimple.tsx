@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { ProjectCard3D } from './ProjectCard3D';
 import { ScrollReveal } from './ScrollReveal';
 import { getProjects } from '../services/firestore';
-import { logFirebaseProjects } from '../utils/checkProjects';
 import type { Project } from '../services/firestore';
 
 // Função para carregar imagem local baseada no título do projeto
@@ -105,41 +104,152 @@ const CardWrapper = styled.div`
   }
 `;
 
+const ErrorMessage = styled.div`
+  text-align: center;
+  padding: 4rem 2rem;
+  color: ${({ theme }) => theme.colors.textSecondary};
+  grid-column: 1 / -1;
+`;
+
+const RetryButton = styled.button`
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  background: ${({ theme }) => theme.colors.primary};
+  color: white;
+  font-weight: 700;
+`;
+
+const SkeletonGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const SkeletonCard = styled.div`
+  min-height: 460px;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 20px;
+  background: ${({ theme }) => theme.colors.card};
+  animation: pulse 1.4s ease-in-out infinite;
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+`;
+
+const PROJECT_PRESENTATION: Record<string, {
+  title: string;
+  description: string;
+  stack: string[];
+  order: number;
+}> = {
+  'mini crm': {
+    title: 'Mini CRM',
+    description: 'Gestão de leads full-stack com pipeline Kanban, dashboard de métricas, importação/exportação em Excel, autenticação e controle de acesso com RLS.',
+    stack: ['React', 'TypeScript', 'Vite', 'Supabase (PostgreSQL, Auth, RLS)'],
+    order: 1,
+  },
+  'guard gerenciador de contatos': {
+    title: 'Guard — Gerenciador de contatos',
+    description: 'Contatos pessoais com autenticação segura, upload de foto, busca e filtros, paginação, exportação em CSV e controle de acesso com RLS.',
+    stack: ['React', 'TypeScript', 'Vite', 'Supabase (PostgreSQL, Auth, Storage, RLS)'],
+    order: 2,
+  },
+  'catalogo nick festas catalogo de produtos': {
+    title: 'Catálogo Nick Festas',
+    description: 'Catálogo de produtos e site institucional de loja e fábrica de artigos de festa em papel, com listagem dinâmica e layout responsivo, em uso real pelo negócio.',
+    stack: ['React', 'TypeScript'],
+    order: 3,
+  },
+  'sistema de agendamento para estudio de tatuagem': {
+    title: 'Sistema de Agendamento para Estúdio de Tatuagem',
+    description: 'Aplicação web desenvolvida para facilitar o agendamento de sessões de tatuagem, tanto para clientes quanto para tatuadores. A plataforma permite aos clientes escolherem horários disponíveis, visualizar portfólios dos tatuadores e enviar detalhes da tatuagem desejada. Para os administradores, oferece um painel com controle de agendamentos, notificações e gestão de usuários.',
+    stack: ['TypeScript', 'React.js', 'Styled Components', 'React Hook Form', 'Framer Motion', 'Firebase Authentication', 'Firestore', 'Firebase Storage', 'Firebase Hosting', 'Vite'],
+    order: 4,
+  },
+};
+
+const HIDDEN_PROJECT_TITLES = [
+  'calculadora',
+  'portfolio antigo',
+  'desafio psel front consumo da api do ibge',
+];
+
+const DEAD_PROJECT_URLS = new Set([
+  'https://guard.up.railway.app',
+]);
+
+const isDeadProjectUrl = (url?: string) => {
+  if (!url) return false;
+
+  const normalizedUrl = url.trim().toLowerCase().replace(/\/+$/, '');
+  return DEAD_PROJECT_URLS.has(normalizedUrl);
+};
+
+const normalizeTitle = (title: string) =>
+  title
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+const getPresentation = (project: Project) => {
+  const normalizedTitle = normalizeTitle(project.title);
+  const presentation = PROJECT_PRESENTATION[normalizedTitle];
+
+  return {
+    title: presentation?.title ?? project.title,
+    description: presentation?.description ?? project.description,
+    stack: presentation?.stack ?? project.technologies,
+    order: presentation?.order ?? project.order ?? Number.MAX_SAFE_INTEGER,
+  };
+};
+
 export const ProjectsSimple = () => {
   const { t } = useTranslation();
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadProjects = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const projectsData = await getProjects();
+      setProjects(projectsData);
+    } catch (err) {
+      console.error('Erro ao carregar projetos:', err);
+      setError(t('projects.error'));
+    } finally {
+      setLoading(false);
+    }
+  }, [t]);
 
   useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        setLoading(true);
-        console.log('🔥 Buscando projetos do Firestore para ProjectsSimple...');
+    void loadProjects();
+  }, [loadProjects]);
 
-        // Debug: verificar projetos do Firebase
-        await logFirebaseProjects();
-
-        const projectsData = await getProjects();
-        console.log('📊 Projetos carregados:', projectsData);
-        console.log('📊 Total de projetos:', projectsData.length);
-
-        // Debug: listar títulos dos projetos
-        projectsData.forEach((project, index) => {
-          console.log(`${index + 1}. "${project.title}" - ${project.description?.substring(0, 30)}...`);
-        });
-
-        setProjects(projectsData);
-      } catch (err) {
-        console.error('❌ Erro ao buscar projetos:', err);
-        // Em caso de erro, usar dados de fallback ou array vazio
-        setProjects([]);
-      } finally {
-        setLoading(false);
+  const visibleProjects = projects
+    .filter((project) => {
+      const normalizedTitle = normalizeTitle(project.title);
+      return project.visible !== false && !HIDDEN_PROJECT_TITLES.includes(normalizedTitle);
+    })
+    .sort((a, b) => {
+      if (a.featured !== b.featured) {
+        return a.featured ? -1 : 1;
       }
-    };
 
-    fetchProjects();
-  }, []);
+      const aPresentation = getPresentation(a);
+      const bPresentation = getPresentation(b);
+      return aPresentation.order - bPresentation.order;
+    });
 
   // Se estiver carregando, mostrar loading
   if (loading) {
@@ -149,9 +259,11 @@ export const ProjectsSimple = () => {
           <ScrollReveal>
             <Title>{t('projects.title')}</Title>
           </ScrollReveal>
-          <div style={{ textAlign: 'center', padding: '4rem', color: '#666' }}>
-            {t('projects.loading')}
-          </div>
+          <SkeletonGrid aria-label={t('projects.loading')}>
+            {[0, 1, 2, 3].map((item) => (
+              <SkeletonCard key={item} />
+            ))}
+          </SkeletonGrid>
         </Container>
       </ProjectsContainer>
     );
@@ -166,24 +278,37 @@ export const ProjectsSimple = () => {
 
         <ScrollReveal stagger>
           <ProjectsGrid>
-            {projects.length === 0 ? (
+            {error ? (
+              <ErrorMessage>
+                {error}
+                <br />
+                <RetryButton type="button" onClick={() => void loadProjects()}>
+                  Tentar novamente
+                </RetryButton>
+              </ErrorMessage>
+            ) : visibleProjects.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '4rem', color: '#666', gridColumn: '1/-1' }}>
                 {t('projects.empty')}
               </div>
             ) : (
-              projects.map((project) => (
-                <CardWrapper key={project.id}>
-                  <ProjectCard3D
-                    title={project.title}
-                    description={project.description}
-                    icon="🚀" // Ícone padrão ou você pode mapear baseado no tipo
-                    stack={project.technologies}
-                    imageUrl={getProjectImage(project.title)} // Passa a imagem
-                    liveUrl={project.liveUrl}
-                    githubUrl={project.githubUrl}
-                  />
-                </CardWrapper>
-              ))
+              visibleProjects.map((project) => {
+                const presentation = getPresentation(project);
+
+                return (
+                  <CardWrapper key={project.id}>
+                    <ProjectCard3D
+                      title={presentation.title}
+                      description={presentation.description}
+                      role={project.role}
+                      icon="🚀"
+                      stack={presentation.stack}
+                      imageUrl={project.image || getProjectImage(project.title)}
+                      liveUrl={isDeadProjectUrl(project.liveUrl) ? undefined : project.liveUrl}
+                      githubUrl={isDeadProjectUrl(project.githubUrl) ? undefined : project.githubUrl}
+                    />
+                  </CardWrapper>
+                );
+              })
             )}
           </ProjectsGrid>
         </ScrollReveal>

@@ -43,7 +43,7 @@ const Title = styled.h1`
 const LogoutButton = styled(motion.button)`
   background: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.border};
-  color: ${({ theme }) => theme.colors.text.secondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
   padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
   border-radius: 8px;
   cursor: pointer;
@@ -77,7 +77,7 @@ const FormTitle = styled.h2`
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: ${({ theme }) => theme.spacing.lg};
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
 `;
 
 const Form = styled.form`
@@ -94,7 +94,7 @@ const FormGroup = styled.div`
 
 const Label = styled.label`
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
   font-size: 0.9rem;
 `;
 
@@ -104,7 +104,7 @@ const Input = styled.input<{ hasError?: boolean }>`
     hasError ? '#ef4444' : theme.colors.border};
   border-radius: 8px;
   background: ${({ theme }) => theme.colors.background};
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
   font-size: 0.9rem;
   transition: border-color ${({ theme }) => theme.transitions.fast};
 
@@ -120,7 +120,7 @@ const TextArea = styled.textarea<{ hasError?: boolean }>`
     hasError ? '#ef4444' : theme.colors.border};
   border-radius: 8px;
   background: ${({ theme }) => theme.colors.background};
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
   font-size: 0.9rem;
   min-height: 80px;
   resize: vertical;
@@ -140,7 +140,7 @@ const ErrorMessage = styled.span`
 
 const SubmitButton = styled(motion.button)`
   background: ${({ theme }) => theme.colors.gradient};
-  color: ${({ theme }) => theme.colors.button.text};
+  color: ${({ theme }) => theme.colors.text};
   border: none;
   padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
   border-radius: 8px;
@@ -166,7 +166,7 @@ const ProjectsTitle = styled.h2`
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: ${({ theme }) => theme.spacing.lg};
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
 `;
 
 const ProjectsList = styled.div`
@@ -192,7 +192,7 @@ const ProjectHeader = styled.div`
 const ProjectName = styled.h3`
   font-size: 1.1rem;
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
   flex: 1;
 `;
 
@@ -214,7 +214,7 @@ const ActionButton = styled(motion.button) <{ variant?: 'edit' | 'delete' }>`
 `;
 
 const ProjectDescription = styled.p`
-  color: ${({ theme }) => theme.colors.text.secondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
   font-size: 0.9rem;
   margin-bottom: ${({ theme }) => theme.spacing.sm};
 `;
@@ -279,9 +279,10 @@ export const Dashboard = () => {
   const onSubmit = async (data: ProjectFormData) => {
     try {
       const projectData = {
-        name: data.name,
+        title: data.name,
         description: data.description,
-        imageUrl: data.imageUrl,
+        image: data.imageUrl,
+        type: 'web' as const,
         technologies: data.technologies.split(',').map(tech => tech.trim()),
       };
 
@@ -302,9 +303,9 @@ export const Dashboard = () => {
 
   const handleEdit = (project: Project) => {
     setEditingProject(project);
-    setValue('name', project.name);
+    setValue('name', project.title);
     setValue('description', project.description);
-    setValue('imageUrl', project.imageUrl);
+    setValue('imageUrl', project.image);
     setValue('technologies', project.technologies.join(', '));
   };
 
@@ -445,7 +446,7 @@ export const Dashboard = () => {
                     transition={{ duration: 0.3 }}
                   >
                     <ProjectHeader>
-                      <ProjectName>{project.name}</ProjectName>
+                      <ProjectName>{project.title}</ProjectName>
                       <ProjectActions>
                         <ActionButton
                           variant="edit"

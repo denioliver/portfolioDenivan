@@ -64,7 +64,7 @@ const FormGroup = styled.div`
 
 const Label = styled.label`
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
   font-size: 0.9rem;
 `;
 
@@ -74,7 +74,7 @@ const Input = styled.input<{ hasError?: boolean }>`
     hasError ? '#ef4444' : theme.colors.border};
   border-radius: 8px;
   background: ${({ theme }) => theme.colors.background};
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
   font-size: 1rem;
   transition: border-color ${({ theme }) => theme.transitions.fast};
 
@@ -85,7 +85,7 @@ const Input = styled.input<{ hasError?: boolean }>`
   }
 
   &::placeholder {
-    color: ${({ theme }) => theme.colors.text.secondary}80;
+    color: ${({ theme }) => theme.colors.textSecondary}80;
   }
 `;
 
@@ -95,7 +95,7 @@ const TextArea = styled.textarea<{ hasError?: boolean }>`
     hasError ? '#ef4444' : theme.colors.border};
   border-radius: 8px;
   background: ${({ theme }) => theme.colors.background};
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
   font-size: 1rem;
   min-height: 120px;
   resize: vertical;
@@ -109,7 +109,7 @@ const TextArea = styled.textarea<{ hasError?: boolean }>`
   }
 
   &::placeholder {
-    color: ${({ theme }) => theme.colors.text.secondary}80;
+    color: ${({ theme }) => theme.colors.textSecondary}80;
   }
 `;
 
@@ -121,7 +121,7 @@ const ErrorMessage = styled.span`
 
 const SubmitButton = styled(motion.button)`
   background: ${({ theme }) => theme.colors.gradient};
-  color: ${({ theme }) => theme.colors.button.text};
+  color: ${({ theme }) => theme.colors.text};
   border: none;
   padding: ${({ theme }) => theme.spacing.md} ${({ theme }) => theme.spacing.lg};
   border-radius: 8px;
@@ -183,12 +183,12 @@ const ContactDetails = styled.div`
 
 const ContactTitle = styled.h3`
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
   margin-bottom: ${({ theme }) => theme.spacing.xs};
 `;
 
 const ContactValue = styled.p`
-  color: ${({ theme }) => theme.colors.text.secondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
   font-size: 0.9rem;
 `;
 
@@ -209,7 +209,7 @@ const SocialLink = styled(motion.a)`
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
   transition: all ${({ theme }) => theme.transitions.medium};
 
   &:hover {

@@ -1,6 +1,6 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Engine } from "@tsparticles/engine";
-import Particles from "@tsparticles/react";
+import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import styled from 'styled-components';
 import { particlesConfig } from '../utils/animations';
@@ -38,10 +38,12 @@ interface ParticlesBackgroundProps {
  * - Responsivo e não interfere na navegação
  */
 export const ParticlesBackground = ({ id = "tsparticles" }: ParticlesBackgroundProps) => {
-  // 🔧 Inicialização do engine de partículas (apenas uma vez)
-  const particlesInit = useCallback(async (engine: Engine) => {
-    console.log("🎆 Inicializando Particles Engine...");
-    await loadSlim(engine);
+  const [initialized, setInitialized] = useState(false);
+
+  useEffect(() => {
+    void initParticlesEngine(async (engine: Engine) => {
+      await loadSlim(engine);
+    }).then(() => setInitialized(true));
   }, []);
 
   // ✅ Callback quando as partículas estão carregadas
@@ -49,14 +51,13 @@ export const ParticlesBackground = ({ id = "tsparticles" }: ParticlesBackgroundP
     console.log("✨ Particles carregadas com sucesso!", container);
   }, []);
 
-  return (
+  return initialized ? (
     <ParticlesContainer>
       <Particles
         id={id}
-        init={particlesInit}
-        loaded={particlesLoaded}
+        particlesLoaded={particlesLoaded}
         options={particlesConfig}
       />
     </ParticlesContainer>
-  );
+  ) : null;
 };

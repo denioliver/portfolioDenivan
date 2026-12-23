@@ -135,6 +135,12 @@ const Input = styled.input`
   }
 `;
 
+const Checkbox = styled.input`
+  width: 18px;
+  height: 18px;
+  accent-color: #8b7cf8;
+`;
+
 const TextArea = styled.textarea`
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -407,17 +413,39 @@ export const Dashboard = () => {
   const [formData, setFormData] = useState<Project>({
     title: '',
     description: '',
+    role: '',
     image: '',
     type: 'web',
     technologies: [],
     liveUrl: '',
-    githubUrl: ''
+    githubUrl: '',
+    order: 0,
+    featured: false,
+    visible: true,
   });
 
   // 🔥 Carregar projetos do Firebase
   useEffect(() => {
     loadProjects();
     loadFeedbacks();
+
+    const existingMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const meta = existingMeta ?? document.createElement('meta');
+    const originalContent = existingMeta?.content ?? '';
+
+    meta.name = 'robots';
+    meta.content = 'noindex,nofollow';
+    if (!existingMeta) {
+      document.head.appendChild(meta);
+    }
+
+    return () => {
+      if (existingMeta) {
+        meta.content = originalContent;
+      } else {
+        meta.remove();
+      }
+    };
   }, []);
 
   // Preencher formulário quando editando
@@ -464,6 +492,14 @@ export const Dashboard = () => {
     }));
   };
 
+  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, checked } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: checked,
+    }));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -487,11 +523,15 @@ export const Dashboard = () => {
       setFormData({
         title: '',
         description: '',
+        role: '',
         image: '',
         type: 'web',
         technologies: [],
         liveUrl: '',
-        githubUrl: ''
+        githubUrl: '',
+        order: 0,
+        featured: false,
+        visible: true,
       });
       setEditingProject(null);
 
@@ -507,11 +547,15 @@ export const Dashboard = () => {
     setFormData({
       title: '',
       description: '',
+      role: '',
       image: '',
       type: 'web',
       technologies: [],
       liveUrl: '',
-      githubUrl: ''
+      githubUrl: '',
+      order: 0,
+      featured: false,
+      visible: true,
     });
   };
 
@@ -626,6 +670,18 @@ export const Dashboard = () => {
               </FormGroup>
 
               <FormGroup>
+                <Label htmlFor="role">Meu papel no projeto (opcional)</Label>
+                <Input
+                  id="role"
+                  name="role"
+                  type="text"
+                  value={formData.role ?? ''}
+                  onChange={handleInputChange}
+                  placeholder="Ex: Cofundador e desenvolvedor full stack"
+                />
+              </FormGroup>
+
+              <FormGroup>
                 <Label htmlFor="image">Imagem do Projeto</Label>
                 <ImageUploader
                   onImageUploaded={(imageUrl) => setFormData(prev => ({ ...prev, image: imageUrl }))}
@@ -672,6 +728,46 @@ export const Dashboard = () => {
                   onChange={handleInputChange}
                   placeholder="https://meu-projeto.com"
                 />
+              </FormGroup>
+
+              <FormGroup>
+                <Label htmlFor="order">Ordem de exibição</Label>
+                <Input
+                  id="order"
+                  name="order"
+                  type="number"
+                  value={formData.order ?? 0}
+                  onChange={(e) => setFormData(prev => ({
+                    ...prev,
+                    order: Number(e.target.value),
+                  }))}
+                />
+              </FormGroup>
+
+              <FormGroup>
+                <Label htmlFor="featured">
+                  <Checkbox
+                    id="featured"
+                    name="featured"
+                    type="checkbox"
+                    checked={Boolean(formData.featured)}
+                    onChange={handleCheckboxChange}
+                  />{' '}
+                  Destacar no topo
+                </Label>
+              </FormGroup>
+
+              <FormGroup>
+                <Label htmlFor="visible">
+                  <Checkbox
+                    id="visible"
+                    name="visible"
+                    type="checkbox"
+                    checked={formData.visible !== false}
+                    onChange={handleCheckboxChange}
+                  />{' '}
+                  Exibir publicamente
+                </Label>
               </FormGroup>
 
               <FormGroup>

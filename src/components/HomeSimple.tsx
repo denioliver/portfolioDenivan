@@ -1,10 +1,7 @@
-import styled from 'styled-components';
-import { motion } from 'framer-motion';
+import styled, { keyframes } from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { AnimatedCube } from './AnimatedCube';
 import { ParticlesBackground } from './ParticlesBackground';
-import { TypewriterEffect } from './TypewriterEffect';
-import { ScrollReveal } from './ScrollReveal';
 
 const HomeContainer = styled.section`
   min-height: 100vh;
@@ -133,52 +130,76 @@ const RightSection = styled.div`
   }
 
   @media (max-width: 768px) {
-    flex: 0 0 100%; /* Ocupa largura total em tablet */
-
-    min-height: auto;
+    display: none;
   }
 `;
 
-// 🎮 Texto de interação para o cubo
+const gradientShift = keyframes`
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+`;
+
+const pulse = keyframes`
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.75); }
+`;
+
 const InteractionText = styled.div`
+  max-width: 310px;
+  padding: 2rem;
   color: ${({ theme }) => theme.colors.textSecondary};
   font-family: 'Poppins', sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   text-align: center;
-  padding: 2rem;
-  max-width: 280px;
   position: relative;
   z-index: 2;
-  
-  .highlight {
-    color: ${({ theme }) => theme.colors.primary};
-    font-weight: 600;
-    font-family: 'Space Grotesk', sans-serif;
-  }
-  
-  .emoji {
-    font-size: 1.2em;
-    margin: 0 0.2rem;
-  }
-  
-  .tip {
+
+  strong {
     display: block;
-    margin-top: 1rem;
-    font-size: 0.9rem;
-    opacity: 0.8;
-    font-style: italic;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, ${({ theme }) => theme.colors.primary}, ${({ theme }) => theme.colors.secondary}, ${({ theme }) => theme.colors.accent});
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    animation: ${gradientShift} 5s ease infinite;
   }
 
-  @media (max-width: 1200px) {
-    font-size: 0.95rem;
+  span {
+    display: block;
+    margin-top: 0.75rem;
+    font-weight: 600;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 0.65rem;
+      border-radius: 50%;
+      vertical-align: 0.08em;
+      box-shadow: 0 0 12px currentColor;
+    }
   }
 
-  @media (max-width: 768px) {
-    max-width: 100%;
-    font-size: 1rem;
+  span:nth-child(2) {
+    color: ${({ theme }) => theme.colors.primary};
+  }
+
+  span:nth-child(3) {
+    color: ${({ theme }) => theme.colors.secondary};
+  }
+
+  span:nth-child(4) {
+    color: ${({ theme }) => theme.colors.accent};
   }
 `;
+
 const Greeting = styled.div`
   font-size: 1.2rem;
   font-weight: 500;
@@ -201,13 +222,48 @@ const Greeting = styled.div`
   }
 `;
 
+const AvailabilityBadge = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  margin-bottom: 1.25rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid ${({ theme }) => theme.colors.secondary}55;
+  border-radius: 999px;
+  background: ${({ theme }) => theme.colors.secondary}12;
+  color: ${({ theme }) => theme.colors.text};
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: ${({ theme }) => theme.colors.secondary};
+    animation: ${pulse} 1.8s ease-in-out infinite;
+  }
+
+  @media (max-width: 768px) {
+    margin: 0 auto 1.25rem;
+  }
+`;
+
 // 💫 Título principal com fonte chamativa
 const MainTitle = styled.h1`
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 800;
   margin: 0.5rem 0 0.8rem 0;
   font-family: 'Space Grotesk', sans-serif;
-  color: ${({ theme }) => theme.colors.text};
+  background: linear-gradient(90deg, ${({ theme }) => theme.colors.text}, ${({ theme }) => theme.colors.primary}, ${({ theme }) => theme.colors.secondary}, ${({ theme }) => theme.colors.text});
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: ${gradientShift} 8s ease infinite;
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-shadow: 0 2px 10px ${({ theme }) => theme.colors.shadow};
@@ -225,11 +281,11 @@ const MainTitle = styled.h1`
 `;
 
 const SubTitle = styled.h2`
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-size: clamp(1.35rem, 2.7vw, 2.1rem);
   font-weight: 700;
   margin: 0 0 1.5rem 0;
   font-family: 'Space Grotesk', sans-serif;
-  color: ${({ theme }) => theme.colors.textSecondary};
+  color: ${({ theme }) => theme.colors.text};
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-shadow: 0 1px 5px ${({ theme }) => theme.colors.shadow};
@@ -245,10 +301,21 @@ const Description = styled.p`
   line-height: 1.7;
   margin: 1.5rem 0 2.5rem;
   max-width: 480px;
-  color: ${({ theme }) => theme.colors.textSecondary};
-  font-weight: 400;
+  color: ${({ theme }) => theme.colors.text};
+  font-weight: 500;
   font-family: 'Poppins', sans-serif;
   letter-spacing: -0.005em;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 1.25em;
+    margin-right: 0.75rem;
+    vertical-align: -0.25em;
+    border-radius: 999px;
+    background: ${({ theme }) => theme.colors.gradient};
+  }
 
   @media (max-width: 768px) {
     margin: 1.5rem auto 2.5rem;
@@ -257,10 +324,31 @@ const Description = styled.p`
   }
 `;
 
+const Location = styled.p`
+  margin: -1.5rem 0 2.5rem;
+  color: ${({ theme }) => theme.colors.secondary};
+  font-weight: 600;
+
+  @media (max-width: 768px) {
+    margin: -1rem auto 2rem;
+    text-align: center;
+  }
+`;
+
+const CTAContainer = styled.div`
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    justify-content: center;
+  }
+`;
+
 const Button = styled.button`
-  background: ${({ theme }) => theme.colors.card};
-  color: ${({ theme }) => theme.colors.text};
-  border: 2px solid ${({ theme }) => theme.colors.border};
+  background: ${({ theme }) => theme.colors.gradient};
+  color: white;
+  border: 2px solid transparent;
   padding: 1rem 2.5rem;
   font-size: 1rem;
   font-weight: 600;
@@ -274,10 +362,9 @@ const Button = styled.button`
   box-shadow: 0 4px 15px ${({ theme }) => theme.colors.shadow};
 
   &:hover {
-    background: ${({ theme }) => theme.colors.primary}20;
-    border-color: ${({ theme }) => theme.colors.primary};
+    background: ${({ theme }) => theme.colors.gradient};
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px ${({ theme }) => theme.colors.shadow};
+    box-shadow: 0 10px 30px ${({ theme }) => theme.colors.primary}40;
   }
 
   &:active {
@@ -298,8 +385,37 @@ const Button = styled.button`
   }
 `;
 
+const ResumeLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: ${({ theme }) => theme.colors.text};
+  border: 2px solid ${({ theme }) => theme.colors.border};
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Space Grotesk', sans-serif;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.primary};
+    background: ${({ theme }) => theme.colors.primary}12;
+  }
+
+  @media (max-width: 768px) {
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
+  }
+`;
+
 export const HomeSimple = () => {
   const { t } = useTranslation();
+  const resumePath = '/curriculo.pdf';
 
   // 🎯 Scroll suave para a seção de contato
   const scrollToContact = () => {
@@ -319,69 +435,36 @@ export const HomeSimple = () => {
 
       {/* 🎯 Cubo posicionado entre as seções no desktop */}
       <CubeContainer>
-        <ScrollReveal direction="up" delay={0.5}>
-          <AnimatedCube />
-        </ScrollReveal>
+        <AnimatedCube />
       </CubeContainer>
 
       {/* ✨ Layout Split-Screen */}
       <LeftSection>
-        <ScrollReveal direction="left" delay={0.2}>
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
+        <Greeting>{t('home.greeting')}</Greeting>
+        <MainTitle>{t('home.name')}</MainTitle>
+        <SubTitle>{t('home.title')}</SubTitle>
+        <Description>
+          {t('home.description')}
+        </Description>
+        <Location>{t('home.location')}</Location>
+        <AvailabilityBadge>{t('home.availability')}</AvailabilityBadge>
+        <CTAContainer>
+          <Button onClick={scrollToContact}>{t('home.cta.contact')}</Button>
+          <ResumeLink
+            href={resumePath}
+            download="CV_Denivan_Oliveira_FullStack.pdf"
           >
-            <Greeting>{t('home.greeting')}</Greeting>
-            <MainTitle>{t('home.name')}</MainTitle>
-            <SubTitle>{t('home.title')}</SubTitle>
-          </motion.div>
-
-          {/* ⚡ Efeito typewriter para destaque técnico */}
-          <TypewriterEffect />
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-          >
-            <Description>
-              {t('home.description')}
-            </Description>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.5 }}
-          >
-            <Button onClick={scrollToContact}>{t('home.cta.contact')}</Button>
-          </motion.div>
-        </ScrollReveal>
-
-        {/* 🎯 Cubo posicionado após o botão apenas em mobile */}
-        <CubeContainer className="mobile-cube">
-          <ScrollReveal direction="up" delay={0.5}>
-            <AnimatedCube />
-          </ScrollReveal>
-        </CubeContainer>
+            {t('home.cta.resume')}
+          </ResumeLink>
+        </CTAContainer>
       </LeftSection>
 
       <RightSection>
         <InteractionText>
-          <span className="highlight">{t('home.cubeInteraction.greeting')}</span> <span className="emoji">👀</span>
-          <br />
-          {t('home.cubeInteraction.intro')}
-          <br /><br />
-          <span className="highlight">{t('home.cubeInteraction.instructions.hover')}</span> <span className="emoji">✨</span>
-          <br />
-          <span className="highlight">{t('home.cubeInteraction.instructions.doubleClick')}</span> <span className="emoji">💥</span>
-          <br />
-          <span className="highlight">{t('home.cubeInteraction.instructions.drag')}</span> <span className="emoji">🎯</span>
-
-          <span className="tip">
-            {t('home.cubeInteraction.tip')} <span className="emoji">😄</span>
-          </span>
+          <strong>{t('home.cubeInteraction.greeting')}</strong>
+          <span>{t('home.cubeInteraction.instructions.hover')}</span>
+          <span>{t('home.cubeInteraction.instructions.drag')}</span>
+          <span>{t('home.cubeInteraction.instructions.doubleClick')}</span>
         </InteractionText>
       </RightSection>
     </HomeContainer>

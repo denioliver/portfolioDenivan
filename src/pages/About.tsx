@@ -40,7 +40,7 @@ const Title = styled(motion.h2)`
 const Text = styled(motion.p)`
   font-size: 1.1rem;
   line-height: 1.8;
-  color: ${({ theme }) => theme.colors.text.secondary};
+  color: ${({ theme }) => theme.colors.textSecondary};
   margin-bottom: ${({ theme }) => theme.spacing.md};
 `;
 
@@ -74,7 +74,7 @@ const SkillIcon = styled.div`
 const SkillName = styled.h4`
   font-size: 0.9rem;
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: ${({ theme }) => theme.colors.text};
 `;
 
 const ImageSection = styled(motion.div)`

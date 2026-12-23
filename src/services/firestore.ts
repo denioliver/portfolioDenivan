@@ -17,11 +17,15 @@ export interface Project {
   code?: string; // Código único do projeto para tradução
   title: string;
   description: string;
+  role?: string;
   image: string;
   type: 'web' | 'mobile';
   technologies: string[];
   liveUrl?: string;
   githubUrl?: string;
+  order?: number;
+  featured?: boolean;
+  visible?: boolean;
   createdAt?: Timestamp;
 }
 

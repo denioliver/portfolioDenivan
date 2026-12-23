@@ -1,8 +1,5 @@
 import styled from 'styled-components';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { addFeedback } from '../services/firestore';
-import { handleFeedbackSubmission } from '../services/emailService';
 import logoGitHub from '../assets/logos/github.png';
 import logoLinkedIn from '../assets/logos/linkedin.png';
 import logoEmail from '../assets/logos/email.png';
@@ -64,7 +61,7 @@ const ContactInfo = styled.div`
   width: 100%;
 `;
 
-const InfoCard = styled.div`
+const InfoCard = styled.div<{ $clickable: boolean }>`
   width: 350px;
   display: flex;
   flex-direction: column;
@@ -78,7 +75,7 @@ const InfoCard = styled.div`
   backdrop-filter: blur(10px);
 
 
-  cursor: pointer;
+  cursor: ${({ $clickable }) => $clickable ? 'pointer' : 'default'};
 
   &:hover {
     transform: translateY(-5px);
@@ -124,191 +121,15 @@ const InfoText = styled.p`
   line-height: 1.6;
 `;
 
-const ContactForm = styled.div`
-  width: 100%;
-  background: ${({ theme }) => theme.colors.card};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 20px;
-  padding: 2.5rem;
-  backdrop-filter: blur(10px);
-`;
-
-const FormTitle = styled.h3`
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.text};
-  margin-bottom: 1.5rem;
-  text-align: center;
-`;
-
-const Form = styled.form`
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-`;
-
-const FormGroup = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-`;
-
-const Label = styled.label`
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.text};
-  font-size: 0.9rem;
-`;
-
-const Input = styled.input`
-  padding: 1rem;
-  background: ${({ theme }) => theme.colors.card};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 12px;
-  color: ${({ theme }) => theme.colors.text};
-  font-size: 1rem;
-  transition: all 0.3s ease;
-
-  &:focus {
-    outline: none;
-    border-color: ${({ theme }) => theme.colors.primary};
-    background: ${({ theme }) => theme.colors.surface};
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.primary}10;
-  }
-
-  &::placeholder {
-    color: ${({ theme }) => theme.colors.textMuted};
-  }
-`;
-
-const TextArea = styled.textarea`
-  padding: 1rem;
-  background: ${({ theme }) => theme.colors.card};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: 12px;
-  color: ${({ theme }) => theme.colors.text};
-  font-size: 1rem;
-  min-height: 120px;
-  resize: vertical;
-  font-family: inherit;
-  transition: all 0.3s ease;
-
-  &:focus {
-    outline: none;
-    border-color: ${({ theme }) => theme.colors.primary};
-    background: ${({ theme }) => theme.colors.surface};
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.primary}10;
-  }
-
-  &::placeholder {
-    color: ${({ theme }) => theme.colors.textMuted};
-  }
-`;
-
-const SubmitButton = styled.button<{ $loading: boolean }>`
-  padding: 1rem 2rem;
-  background: linear-gradient(135deg, #8b7cf8, #1dd1a1);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  font-weight: 600;
-  font-size: 1.1rem;
-  cursor: ${({ $loading }) => ($loading ? 'not-allowed' : 'pointer')};
-  opacity: ${({ $loading }) => ($loading ? 0.7 : 1)};
-  transition: all 0.3s ease;
-
-  &:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(139, 124, 248, 0.3);
-  }
-
-  @media (max-width: 968px) {
-    padding: 10px 20px;
-    font-weight: 400;
-    font-size: 0.8rem;
-  }
-`;
-
-const SuccessMessage = styled.div`
-  background: linear-gradient(135deg, #1dd1a1, #8b7cf8);
-  color: white;
-  padding: 1rem;
-  border-radius: 12px;
-  text-align: center;
-  font-weight: 600;
-  margin-top: 1rem;
-`;
-
 export const ContactSimple = () => {
   const { t } = useTranslation();
-  const [isLoading, setIsLoading] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-
-    try {
-      // 1. Salvar feedback no Firebase
-      await addFeedback({
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-        timestamp: Date.now()
-      });
-
-      // 2. 📧 Enviar email de notificação
-      console.log('📧 Enviando notificação por email...');
-      const emailResult = await handleFeedbackSubmission({
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-      });
-
-      if (emailResult.success) {
-        console.log('✅ Email enviado com sucesso!');
-      } else {
-        console.warn('⚠️ Erro no envio do email:', emailResult.error);
-      }
-
-      setShowSuccess(true);
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      });
-
-      setTimeout(() => setShowSuccess(false), 5000);
-    } catch (error) {
-      console.error('Erro ao enviar feedback:', error);
-      // Você pode adicionar uma mensagem de erro aqui se quiser
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const contactInfo = [
     {
       icon: logoEmail,
       title: t('contact.info.email'),
       text: 'denyoliver777@gmail.com',
-      action: () => window.open('mailto:denyoliver777@gmail.com', '_blank')
+      action: () => window.location.assign('mailto:denyoliver777@gmail.com')
     },
     {
       icon: logoGitHub,
@@ -321,6 +142,12 @@ export const ContactSimple = () => {
       title: t('contact.social.linkedin'),
       text: 'linkedin.com/in/denivan-oliveira',
       action: () => window.open('https://www.linkedin.com/in/denivan-oliveira', '_blank')
+    },
+    {
+      icon: undefined,
+      title: t('contact.info.location'),
+      text: t('contact.info.locationValue'),
+      action: undefined
     }
   ];
 
@@ -336,7 +163,19 @@ export const ContactSimple = () => {
         <ContentGrid>
           <ContactInfo>
             {contactInfo.map((info, index) => (
-              <InfoCard key={index} onClick={info.action}>
+              <InfoCard
+                key={index}
+                onClick={info.action}
+                $clickable={Boolean(info.action)}
+                role={info.action ? 'link' : 'group'}
+                tabIndex={info.action ? 0 : undefined}
+                onKeyDown={(event) => {
+                  if (info.action && (event.key === 'Enter' || event.key === ' ')) {
+                    event.preventDefault();
+                    info.action();
+                  }
+                }}
+              >
                 <InfoIcon $iconSrc={info.icon} />
                 <InfoTitle>{info.title}</InfoTitle>
                 <InfoText>{info.text}</InfoText>
@@ -344,75 +183,6 @@ export const ContactSimple = () => {
             ))}
           </ContactInfo>
 
-          <ContactForm>
-            <FormTitle>{t('contact.feedback.title')}</FormTitle>
-            <Form onSubmit={handleSubmit}>
-              <FormGroup>
-                <Label htmlFor="name">{t('contact.form.name')}</Label>
-                <Input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  placeholder={t('contact.form.namePlaceholder')}
-                  required
-                />
-              </FormGroup>
-
-              <FormGroup>
-                <Label htmlFor="email">{t('contact.form.email')}</Label>
-                <Input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  placeholder={t('contact.form.emailPlaceholder')}
-                  required
-                />
-              </FormGroup>
-
-              <FormGroup>
-                <Label htmlFor="subject">{t('contact.feedback.subjectLabel')}</Label>
-                <Input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  placeholder={t('contact.feedback.subjectPlaceholder')}
-                  required
-                />
-              </FormGroup>
-
-              <FormGroup>
-                <Label htmlFor="message">{t('contact.feedback.messageLabel')}</Label>
-                <TextArea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  placeholder={t('contact.feedback.messagePlaceholder')}
-                  required
-                />
-              </FormGroup>
-
-              <SubmitButton
-                type="submit"
-                $loading={isLoading}
-                disabled={isLoading}
-              >
-                {isLoading ? t('contact.form.sending') : t('contact.feedback.submit')}
-              </SubmitButton>
-
-              {showSuccess && (
-                <SuccessMessage>
-                  {t('contact.feedback.success')}
-                </SuccessMessage>
-              )}
-            </Form>
-          </ContactForm>
         </ContentGrid>
       </Container>
     </ContactContainer>

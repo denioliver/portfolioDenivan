@@ -74,31 +74,6 @@ const HeaderControls = styled.div`
   }
 `;
 
-const LoginButton = styled.button`
-  background: linear-gradient(135deg, #8b7cf8, #1dd1a1);
-  color: white;
-  border: none;
-  padding: 0.6rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  margin-left: 1rem;
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(139, 124, 248, 0.3);
-  }
-
-  @media (max-width: 768px) {
-    margin-left: 0;
-    margin-top: 1rem;
-    width: 100%;
-  }
-`;
-
 const MobileMenuButton = styled.button`
   display: none;
   background: none;
@@ -234,11 +209,6 @@ export const HeaderSimple = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
-  const handleLoginClick = () => {
-    navigate('/login');
-    setIsMobileMenuOpen(false);
-  };
-
   return (
     <HeaderContainer>
       <Nav>
@@ -259,9 +229,6 @@ export const HeaderSimple = () => {
           <NavLink onClick={() => scrollToSection('contact')}>
             {t('header.nav.contact')}
           </NavLink>
-          <LoginButton onClick={handleLoginClick}>
-            {t('header.nav.admin')}
-          </LoginButton>
         </DesktopNavLinks>
 
         <HeaderControls>
@@ -286,9 +253,6 @@ export const HeaderSimple = () => {
         <NavLink onClick={() => scrollToSection('contact')}>
           {t('header.nav.contact')}
         </NavLink>
-        <LoginButton onClick={handleLoginClick}>
-          {t('header.nav.admin')}
-        </LoginButton>
       </MobileNavLinks>
     </HeaderContainer>
   );

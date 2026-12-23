@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { cardHover } from '../utils/animations';
-import { useState } from 'react';
 
 // 🎴 Container do card com perspectiva 3D
 const CardContainer = styled(motion.div)`
@@ -21,7 +20,6 @@ const TiltCard = styled(motion.div) <{ $hasUrl?: boolean }>`
   transform-style: preserve-3d;
   position: relative;
   z-index: 1;
-  cursor: ${({ $hasUrl }) => $hasUrl ? 'pointer' : 'default'};
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.primary}30;
@@ -31,29 +29,10 @@ const TiltCard = styled(motion.div) <{ $hasUrl?: boolean }>`
   }
 `;
 
-// 🎨 Overlay da stack que aparece no hover
-const StackOverlay = styled(motion.div)`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(139, 124, 248, 0.9), rgba(29, 209, 161, 0.9));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-weight: 600;
-  text-align: center;
-  padding: 2rem;
-  z-index: 2;
-`;
-
 const StackTitle = styled.h4`
   font-size: 1.2rem;
   margin-bottom: 1rem;
-  color: white;
+  color: ${({ theme }) => theme.colors.text};
 `;
 
 const StackList = styled.div`
@@ -64,7 +43,8 @@ const StackList = styled.div`
 `;
 
 const StackItem = styled.span`
-  background: rgba(255, 255, 255, 0.2);
+  background: ${({ theme }) => theme.colors.primary}18;
+  color: ${({ theme }) => theme.colors.text};
   padding: 0.3rem 0.8rem;
   border-radius: 15px;
   font-size: 0.8rem;
@@ -135,9 +115,38 @@ const ProjectDescription = styled.p`
   margin-bottom: 1.5rem;
 `;
 
+const ProjectRole = styled.p`
+  color: ${({ theme }) => theme.colors.primary};
+  font-weight: 700;
+  margin-bottom: 1rem;
+`;
+
+const StackVisible = styled.div`
+  margin-bottom: 1.5rem;
+`;
+
+const ProjectLinks = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+`;
+
+const ProjectLink = styled.a`
+  padding: 0.65rem 1rem;
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 10px;
+  color: ${({ theme }) => theme.colors.text};
+  font-weight: 700;
+
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.primary};
+  }
+`;
+
 interface ProjectCardProps {
   title: string;
   description: string;
+  role?: string;
   icon: string;
   stack: string[];
   imageUrl?: string;
@@ -154,9 +163,8 @@ interface ProjectCardProps {
  * - Animações suaves com Framer Motion
  * - Design glassmorphism moderno
  */
-export const ProjectCard3D = ({ title, description, icon, stack, imageUrl, liveUrl, githubUrl }: ProjectCardProps) => {
+export const ProjectCard3D = ({ title, description, role, icon, stack, imageUrl, liveUrl, githubUrl }: ProjectCardProps) => {
   const { t, i18n } = useTranslation();
-  const [showStack, setShowStack] = useState(false);
 
   // 🚨 DEBUG: Log crítico para debugar
   console.warn(`🔍 ProjectCard3D renderizado: "${title}" | Idioma: ${i18n.language}`);
@@ -379,15 +387,6 @@ export const ProjectCard3D = ({ title, description, icon, stack, imageUrl, liveU
   const finalDescription = translatedDescription;  // 🔗 Verifica se tem alguma URL disponível
   const hasUrl = !!(liveUrl || githubUrl);
 
-  // 🔗 Função para lidar com o clique no card
-  const handleCardClick = () => {
-    // Prioriza liveUrl, depois githubUrl
-    const targetUrl = liveUrl || githubUrl;
-    if (targetUrl) {
-      window.open(targetUrl, '_blank', 'noopener,noreferrer');
-    }
-  };
-
   // 🎭 Função para calcular rotação baseada na posição do mouse
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = e.currentTarget;
@@ -418,31 +417,9 @@ export const ProjectCard3D = ({ title, description, icon, stack, imageUrl, liveU
       <TiltCard
         $hasUrl={hasUrl}
         onMouseMove={handleMouseMove}
-        onMouseEnter={() => setShowStack(true)}
-        onMouseLeave={(e) => {
-          setShowStack(false);
-          handleMouseLeave(e);
-        }}
-        onClick={hasUrl ? handleCardClick : undefined}
+        onMouseLeave={handleMouseLeave}
         style={{ transformStyle: 'preserve-3d' }}
       >
-        {/* 🎨 Overlay da stack - aparece no hover */}
-        {showStack && (
-          <StackOverlay
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <StackTitle>Stack Tecnológica</StackTitle>
-            <StackList>
-              {stack.map((tech, index) => (
-                <StackItem key={index}>{tech}</StackItem>
-              ))}
-            </StackList>
-          </StackOverlay>
-        )}
-
         {/* 📸 Conteúdo principal do card */}
         <ProjectImage $hasImage={!!imageUrl}>
           {imageUrl && <ProjectImageImg src={imageUrl} alt={finalTitle} />}
@@ -455,7 +432,30 @@ export const ProjectCard3D = ({ title, description, icon, stack, imageUrl, liveU
         </ProjectImage>
         <ProjectContent>
           <ProjectTitle>{finalTitle}</ProjectTitle>
+          {role && <ProjectRole>{role}</ProjectRole>}
           <ProjectDescription>{finalDescription}</ProjectDescription>
+          <StackVisible>
+            <StackTitle>Stack Tecnológica</StackTitle>
+            <StackList>
+              {stack.map((tech, index) => (
+                <StackItem key={`${tech}-${index}`}>{tech}</StackItem>
+              ))}
+            </StackList>
+          </StackVisible>
+          {(liveUrl || githubUrl) && (
+            <ProjectLinks>
+              {liveUrl && (
+                <ProjectLink href={liveUrl} target="_blank" rel="noopener noreferrer">
+                  {t('projects.cta.demo')}
+                </ProjectLink>
+              )}
+              {githubUrl && (
+                <ProjectLink href={githubUrl} target="_blank" rel="noopener noreferrer">
+                  {t('projects.cta.code')}
+                </ProjectLink>
+              )}
+            </ProjectLinks>
+          )}
         </ProjectContent>
       </TiltCard>
     </CardContainer>

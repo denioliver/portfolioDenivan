@@ -70,15 +70,6 @@ const Description = styled.p`
   letter-spacing: -0.01em;
 `;
 
-const HighlightText = styled.span`
-  color: #8b7cf8;
-  font-weight: 700;
-  background: linear-gradient(135deg, #8b7cf8, #1dd1a1);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-`;
-
 const SkillsGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
@@ -157,26 +148,42 @@ const SkillsTitle = styled.h3`
   color: ${({ theme }) => theme.colors.text};
 `;
 
+const DetailCards = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const DetailCard = styled.div`
+  padding: 1.25rem;
+  background: ${({ theme }) => theme.colors.card};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: 12px;
+`;
+
+const DetailLabel = styled.p`
+  margin-bottom: 0.35rem;
+  color: ${({ theme }) => theme.colors.primary};
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+`;
+
+const DetailText = styled.p`
+  color: ${({ theme }) => theme.colors.text};
+  font-weight: 600;
+`;
+
 export const AboutSimple = () => {
   const { t } = useTranslation();
 
   const skills = [
-    // Frontend Core
-    {
-      name: 'HTML5',
-      icon: 'https://cdn.svgporn.com/logos/html-5.svg',
-      url: 'https://www.w3.org/TR/html5/'
-    },
-    {
-      name: 'CSS3',
-      icon: 'https://cdn.svgporn.com/logos/css-3.svg',
-      url: 'https://www.w3.org/TR/CSS/'
-    },
-    {
-      name: 'JavaScript',
-      icon: 'https://cdn.svgporn.com/logos/javascript.svg',
-      url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript'
-    },
     {
       name: 'TypeScript',
       icon: 'https://cdn.svgporn.com/logos/typescript-icon.svg',
@@ -189,7 +196,17 @@ export const AboutSimple = () => {
       url: 'https://reactjs.org/'
     },
     {
-      name: 'TailwindCSS',
+      name: 'Next.js',
+      icon: 'https://cdn.svgporn.com/logos/nextjs-icon.svg',
+      url: 'https://nextjs.org/'
+    },
+    {
+      name: 'React Native',
+      icon: 'https://cdn.svgporn.com/logos/react.svg',
+      url: 'https://reactnative.dev/'
+    },
+    {
+      name: 'Tailwind CSS',
       icon: 'https://cdn.svgporn.com/logos/tailwindcss-icon.svg',
       url: 'https://tailwindcss.com/'
     },
@@ -199,16 +216,6 @@ export const AboutSimple = () => {
       icon: 'https://cdn.svgporn.com/logos/nodejs-icon.svg',
       url: 'https://nodejs.org/'
     },
-    {
-      name: 'Python',
-      icon: 'https://cdn.svgporn.com/logos/python.svg',
-      url: 'https://www.python.org/'
-    },
-    {
-      name: 'Java',
-      icon: 'https://cdn.svgporn.com/logos/java.svg',
-      url: 'https://www.oracle.com/java/'
-    },
     // Database & Cloud
     {
       name: 'Firebase',
@@ -216,14 +223,14 @@ export const AboutSimple = () => {
       url: 'https://firebase.google.com/'
     },
     {
-      name: 'MySQL',
-      icon: 'https://cdn.svgporn.com/logos/mysql-icon.svg',
-      url: 'https://www.mysql.com/'
+      name: 'PostgreSQL',
+      icon: 'https://cdn.svgporn.com/logos/postgresql.svg',
+      url: 'https://www.postgresql.org/'
     },
     {
-      name: 'Sequelize',
-      icon: 'https://cdn.svgporn.com/logos/sequelize.svg',
-      url: 'https://sequelize.org/'
+      name: 'Supabase',
+      icon: 'https://cdn.svgporn.com/logos/supabase-icon.svg',
+      url: 'https://supabase.com/'
     },
     // DevOps
     {
@@ -231,16 +238,10 @@ export const AboutSimple = () => {
       icon: 'https://cdn.svgporn.com/logos/docker-icon.svg',
       url: 'https://www.docker.com/'
     },
-    // Design Tools
     {
-      name: 'Photoshop',
-      icon: 'https://denioliver.github.io/portfolio/static/media/logo-photoshopcs3.309cc5f7bbc54aba2f0f.309cc5f7bbc54aba2f0f.png',
-      url: 'https://www.adobe.com/products/photoshop.html'
-    },
-    {
-      name: 'CorelDraw',
-      icon: 'https://denioliver.github.io/portfolio/static/media/logo-coreldraw.aaaf4f990bba2517be57.aaaf4f990bba2517be57.png',
-      url: 'https://www.coreldraw.com/'
+      name: 'Git',
+      icon: 'https://cdn.svgporn.com/logos/git-icon.svg',
+      url: 'https://git-scm.com/'
     }
   ];
 
@@ -255,25 +256,19 @@ export const AboutSimple = () => {
           <ScrollReveal direction="left">
             <TextContent>
               <Description>
-                <HighlightText>{t('about.description1Highlight')}</HighlightText> {t('about.description1')} <HighlightText>{t('about.description1Course')}</HighlightText>{t('about.description1End')}
+                {t('about.description')}
               </Description>
 
-              <Description>
-                {t('about.description2')}
-                <HighlightText>{t('about.description2Highlight')}</HighlightText>
-                {t('about.description2End')}
-              </Description>
-
-              <Description>
-                {t('about.description3')} <HighlightText>{t('about.description3Highlight')}</HighlightText>
-                {t('about.description3Middle')} <HighlightText>{t('about.description3End')}</HighlightText>.
-              </Description>
-
-              <Description>
-                {t('about.description4')}
-                <HighlightText>{t('about.description4Highlight')}</HighlightText>
-                {t('about.description4End')}
-              </Description>
+              <DetailCards>
+                <DetailCard>
+                  <DetailLabel>{t('about.formationLabel')}</DetailLabel>
+                  <DetailText>{t('about.formation')}</DetailText>
+                </DetailCard>
+                <DetailCard>
+                  <DetailLabel>{t('about.locationLabel')}</DetailLabel>
+                  <DetailText>{t('about.location')}</DetailText>
+                </DetailCard>
+              </DetailCards>
             </TextContent>
           </ScrollReveal>
 

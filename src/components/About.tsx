@@ -179,10 +179,8 @@ export const About = () => {
   ];
 
   const stats = [
-    { number: '3+', label: 'Anos de Experiência' },
-    { number: '50+', label: 'Projetos Concluídos' },
-    { number: '15+', label: 'Tecnologias' },
-    { number: '100%', label: 'Dedicação' }
+    { number: '4', label: 'Projetos em Destaque' },
+    { number: '12', label: 'Tecnologias Principais' }
   ];
 
   return (

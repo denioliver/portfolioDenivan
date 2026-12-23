@@ -14,7 +14,9 @@
     "name": "Denivan Oliveira",
     "title": "Full Stack Developer",
     "subtitle": "Creating amazing digital experiences",
-    "description": "Expert in modern web development with React, TypeScript, Node.js and Firebase. I transform ideas into elegant and efficient digital solutions.",
+    "description": "I build complete web and mobile applications — from architecture to deployment and maintenance.",
+    "location": "Recife - PE · Remote (Brazil)",
+    "availability": "Available for a remote role · Full Stack Mid-level",
     "cta": {
       "projects": "View Projects",
       "contact": "Let's talk!"
@@ -28,12 +30,12 @@
       "Experience Creator"
     ],
     "cubeInteraction": {
-      "greeting": "Hey!",
+      "greeting": "Interact with the cube",
       "intro": "That cube over there isn't just decoration...",
       "instructions": {
-        "hover": "Hover to see it grow",
-        "doubleClick": "Double click for a surprise",
-        "drag": "Drag it around the screen"
+        "hover": "Hover to enlarge",
+        "doubleClick": "Double-click to activate the effect",
+        "drag": "Drag to move"
       },
       "tip": "Go ahead, try it!"
     }
@@ -42,20 +44,11 @@
     "title": "About Me",
     "subtitle": "Who I am and what I do",
     "greeting": "Hello! I'm Denivan",
-    "description1": "with intensive training at Trybe and currently studying",
-    "description1Highlight": "Full Stack Developer",
-    "description1Course": "Systems Analysis and Development",
-    "description1End": ". Solid experience in React.js, Node.js, TypeScript, Firebase and REST APIs development.",
-    "description2": "In constant professional evolution, I'm expanding my knowledge through",
-    "description2Highlight": " specialized courses in Blockchain",
-    "description2End": " and emerging technologies, always seeking to stay updated with tech market trends.",
-    "description3": "I'm looking for opportunities as a",
-    "description3Highlight": "Junior Developer ",
-    "description3Middle": "to apply my technical skills in challenging projects, collaborating with agile teams in developing",
-    "description3End": "innovative and scalable solutions",
-    "description4": "My goal is to contribute as a Front-End or Full Stack Junior Developer in a",
-    "description4Highlight": " collaborative environment",
-    "description4End": ", applying code best practices, focus on performance and user experience in modern applications.",
+    "description": "Full Stack Developer, building web and mobile applications since 2023 with practical experience in production projects and systems since 2024. Co-founder of JouberTech, a software startup where I designed and architected Opera, a modular and white-label ERP (web, mobile and PWA) used by paying clients, with CRM, inventory, orders, finance, POS, access control and reports. I work with React, Next.js, React Native, TypeScript, Node.js and Firebase, from architecture design to deployment and maintenance. Full Stack training at Trybe (2024).",
+    "formationLabel": "Education",
+    "formation": "Full Stack Training — Trybe (2024)",
+    "locationLabel": "Location",
+    "location": "Recife - PE · Remote (Brazil)",
     "skillsTitle": "Technologies & Tools",
     "passion": "My passion is transforming complex ideas into simple and intuitive interfaces, always focusing on user experience and code quality.",
     "approach": {
