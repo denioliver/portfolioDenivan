@@ -58,7 +58,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'Catálogo B2B de artigos de festa para lojistas, com produtos e variações de cor, busca, lista de pedidos e painel administrativo para manter o catálogo atualizado.',
     role: 'Desenvolvimento do catálogo e da experiência de pedidos',
-    image: '/projects/exclusive-festas.svg',
+    image: '/projects/exclusive-festas.svg?v=real-1',
     type: 'web',
     technologies: [
       'React',

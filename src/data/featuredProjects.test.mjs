@@ -21,8 +21,8 @@ test('usa imagens locais do projeto, sem depender de upload', () => {
   }
 });
 
-test('Opera e Nuvian usam imagem real do produto, não capa genérica', () => {
-  for (const title of ['Opera', 'Nuvian']) {
+test('Opera, Nuvian e Exclusive Festas usam imagem real do produto, não capa genérica', () => {
+  for (const title of ['Opera', 'Nuvian', 'Catálogo Digital — Exclusive Festas']) {
     const project = FEATURED_PROJECTS.find((item) => item.title === title);
     const localPath = new URL(`../../public${project.image.split('?')[0]}`, import.meta.url);
     const svg = readFileSync(localPath, 'utf8');
