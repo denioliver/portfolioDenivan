@@ -23,7 +23,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'ERP/SaaS modular e white-label para gestão empresarial, em produção para clientes pagantes. Reúne CRM, estoque, pedidos, financeiro, fiscal, PDV, agenda, permissões e relatórios em web, mobile e PWA, com módulos ativados conforme o segmento de cada empresa.',
     role: 'Concepção, arquitetura e direcionamento técnico',
-    image: '/projects/opera.svg',
+    image: '/projects/opera.svg?v=real-1',
     liveUrl: 'https://operanet.site/',
     type: 'web',
     technologies: [
@@ -45,7 +45,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'E-commerce de moda desenvolvido do zero, com jornada completa de compra, pagamentos integrados, pontos, cashback, cupons, avaliações e área de lojistas com aprovação de contas.',
     role: 'Maior parte do desenvolvimento',
-    image: '/projects/nuvian.svg',
+    image: '/projects/nuvian.svg?v=real-1',
     type: 'mobile',
     technologies: ['React Native', 'Expo', 'TypeScript', 'Pagar.me'],
     order: 2,

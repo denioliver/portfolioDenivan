@@ -14,8 +14,8 @@ test('cadastra Opera, Nuvian e Exclusive Festas em destaque, nesta ordem', () =>
 
 test('usa imagens locais do projeto, sem depender de upload', () => {
   for (const project of FEATURED_PROJECTS) {
-    assert.match(project.image, /^\/projects\/[a-z-]+\.svg$/);
-    const localPath = new URL(`../../public${project.image}`, import.meta.url);
+    assert.match(project.image, /^\/projects\/[a-z-]+\.svg(?:\?v=[a-z0-9-]+)?$/);
+    const localPath = new URL(`../../public${project.image.split('?')[0]}`, import.meta.url);
     assert.ok(existsSync(localPath), `${project.image} deve existir em public/`);
     assert.match(readFileSync(localPath, 'utf8'), /<svg[\s>]/);
   }
@@ -24,7 +24,7 @@ test('usa imagens locais do projeto, sem depender de upload', () => {
 test('Opera e Nuvian usam imagem real do produto, não capa genérica', () => {
   for (const title of ['Opera', 'Nuvian']) {
     const project = FEATURED_PROJECTS.find((item) => item.title === title);
-    const localPath = new URL(`../../public${project.image}`, import.meta.url);
+    const localPath = new URL(`../../public${project.image.split('?')[0]}`, import.meta.url);
     const svg = readFileSync(localPath, 'utf8');
     assert.match(svg, /data:image\/(?:jpeg|png);base64,/, `${title} deve embutir a imagem real`);
     assert.match(svg, /imagem real/i, `${title} deve registrar a origem da imagem`);
