@@ -24,6 +24,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'ERP/SaaS modular e white-label para gestão empresarial, em produção para clientes pagantes. Reúne CRM, estoque, pedidos, financeiro, fiscal, PDV, agenda, permissões e relatórios em web, mobile e PWA, com módulos ativados conforme o segmento de cada empresa.',
     role: 'Concepção, arquitetura e direcionamento técnico',
     image: '/projects/opera.svg',
+    liveUrl: 'https://operanet.site/',
     type: 'web',
     technologies: [
       'React',

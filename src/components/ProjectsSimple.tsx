@@ -176,7 +176,7 @@ const PROJECT_PRESENTATION: Record<string, {
   },
   'guard gerenciador de contatos': {
     title: 'Guard — Gerenciador de contatos',
-    description: 'Contatos pessoais com autenticação segura, upload de foto, busca e filtros, paginação, exportação em CSV e controle de acesso com RLS.',
+    description: 'Contatos pessoais com autenticação segura, upload de foto, busca e filtros, paginação, exportação em CSV e controle de acesso com RLS. A demo pública está pausada para conter custos de infraestrutura (backend/hospedagem); o código e o histórico no GitHub comprovam o produto criado.',
     stack: ['React', 'TypeScript', 'Vite', 'Supabase (PostgreSQL, Auth, Storage, RLS)'],
     order: 2,
   },

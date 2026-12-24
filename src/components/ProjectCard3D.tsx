@@ -205,6 +205,18 @@ export const ProjectCard3D = ({ title, description, role, icon, stack, imageUrl,
           es: "Catálogo B2B de artículos de fiesta para comerciantes, con productos y variaciones de color, búsqueda, lista de pedidos y panel administrativo para mantener el catálogo actualizado."
         }
       },
+      "Guard — Gerenciador de contatos": {
+        title: {
+          pt: "Guard — Gerenciador de contatos",
+          en: "Guard — Contact Manager",
+          es: "Guard — Gestor de contactos"
+        },
+        description: {
+          pt: "Contatos pessoais com autenticação segura, upload de foto, busca e filtros, paginação, exportação em CSV e controle de acesso com RLS. A demo pública está pausada para conter custos de infraestrutura (backend/hospedagem); o código e o histórico no GitHub comprovam o produto criado.",
+          en: "Personal contacts with secure authentication, photo upload, search and filters, pagination, CSV export and RLS access control. The public demo is paused to contain infrastructure costs (backend/hosting); the code and history on GitHub prove the product that was built.",
+          es: "Contactos personales con autenticación segura, subida de foto, búsqueda y filtros, paginación, exportación en CSV y control de acceso con RLS. La demo pública está pausada para contener costos de infraestructura (backend/hosting); el código y el historial en GitHub comprueban el producto creado."
+        }
+      },
       // === PROJETOS IDENTIFICADOS NO HTML ===
       "Sistema de Agendamento para Estúdio de Tatuagem": {
         title: {

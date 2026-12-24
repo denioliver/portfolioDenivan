@@ -21,11 +21,31 @@ test('usa imagens locais do projeto, sem depender de upload', () => {
   }
 });
 
+test('Opera e Nuvian usam imagem real do produto, não capa genérica', () => {
+  for (const title of ['Opera', 'Nuvian']) {
+    const project = FEATURED_PROJECTS.find((item) => item.title === title);
+    const localPath = new URL(`../../public${project.image}`, import.meta.url);
+    const svg = readFileSync(localPath, 'utf8');
+    assert.match(svg, /data:image\/(?:jpeg|png);base64,/, `${title} deve embutir a imagem real`);
+    assert.match(svg, /imagem real/i, `${title} deve registrar a origem da imagem`);
+  }
+});
+
+test('Guard explica a demo pausada por custo e aponta o GitHub como prova', () => {
+  const projectsSimple = readFileSync(
+    new URL('../components/ProjectsSimple.tsx', import.meta.url),
+    'utf8',
+  );
+  assert.match(projectsSimple, /demo pública está pausada para conter custos de infraestrutura/i);
+  assert.match(projectsSimple, /código e o histórico no GitHub comprovam/i);
+});
+
 test('não expõe número de clientes, valores nem links não confirmados', () => {
   const serialized = JSON.stringify(FEATURED_PROJECTS);
   assert.match(serialized, /clientes pagantes/i);
-  assert.doesNotMatch(serialized, /dois clientes|2 clientes|R\$|joubertech\.com|operanet\.site/i);
-  assert.ok(FEATURED_PROJECTS.every((project) => !project.liveUrl && !project.githubUrl));
+  assert.doesNotMatch(serialized, /dois clientes|2 clientes|R\$|joubertech\.com/i);
+  assert.equal(FEATURED_PROJECTS[0].liveUrl, 'https://operanet.site/');
+  assert.ok(FEATURED_PROJECTS.slice(1).every((project) => !project.liveUrl && !project.githubUrl));
 });
 
 test('mescla com o Firestore sem duplicar projeto já cadastrado no admin', () => {
