@@ -45,7 +45,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     description:
       'E-commerce de moda desenvolvido do zero, com jornada completa de compra, pagamentos integrados, pontos, cashback, cupons, avaliações e área de lojistas com aprovação de contas.',
     role: 'Maior parte do desenvolvimento',
-    image: '/projects/nuvian.svg?v=real-2',
+    image: '/projects/nuvian.svg?v=real-3',
     type: 'mobile',
     technologies: ['React Native', 'Expo', 'TypeScript', 'Pagar.me'],
     order: 2,
