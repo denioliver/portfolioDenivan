@@ -177,6 +177,34 @@ export const ProjectCard3D = ({ title, description, role, icon, stack, imageUrl,
       title: { pt: string; en: string; es: string };
       description: { pt: string; en: string; es: string };
     }> = {
+      Opera: {
+        title: { pt: "Opera", en: "Opera", es: "Opera" },
+        description: {
+          pt: "ERP/SaaS modular e white-label para gestão empresarial, em produção para clientes pagantes. Reúne CRM, estoque, pedidos, financeiro, fiscal, PDV, agenda, permissões e relatórios em web, mobile e PWA, com módulos ativados conforme o segmento de cada empresa.",
+          en: "Modular, white-label ERP/SaaS for business management, in production for paying clients. It brings together CRM, inventory, orders, finance, tax documents, POS, scheduling, permissions and reports across web, mobile and PWA, with modules enabled for each company's segment.",
+          es: "ERP/SaaS modular y white-label para gestión empresarial, en producción para clientes que pagan. Reúne CRM, inventario, pedidos, finanzas, documentos fiscales, TPV, agenda, permisos e informes en web, móvil y PWA, con módulos activados según el segmento de cada empresa."
+        }
+      },
+      Nuvian: {
+        title: { pt: "Nuvian", en: "Nuvian", es: "Nuvian" },
+        description: {
+          pt: "E-commerce de moda desenvolvido do zero, com jornada completa de compra, pagamentos integrados, pontos, cashback, cupons, avaliações e área de lojistas com aprovação de contas.",
+          en: "Fashion e-commerce platform built from scratch, with a complete shopping journey, integrated payments, points, cashback, coupons, reviews and a merchant area with account approval.",
+          es: "E-commerce de moda desarrollado desde cero, con un recorrido de compra completo, pagos integrados, puntos, cashback, cupones, reseñas y área de comerciantes con aprobación de cuentas."
+        }
+      },
+      "Catálogo Digital — Exclusive Festas": {
+        title: {
+          pt: "Catálogo Digital — Exclusive Festas",
+          en: "Digital Catalog — Exclusive Festas",
+          es: "Catálogo Digital — Exclusive Festas"
+        },
+        description: {
+          pt: "Catálogo B2B de artigos de festa para lojistas, com produtos e variações de cor, busca, lista de pedidos e painel administrativo para manter o catálogo atualizado.",
+          en: "B2B party-supplies catalog for retailers, with products and color variations, search, an order list and an admin panel to keep the catalog up to date.",
+          es: "Catálogo B2B de artículos de fiesta para comerciantes, con productos y variaciones de color, búsqueda, lista de pedidos y panel administrativo para mantener el catálogo actualizado."
+        }
+      },
       // === PROJETOS IDENTIFICADOS NO HTML ===
       "Sistema de Agendamento para Estúdio de Tatuagem": {
         title: {
@@ -372,6 +400,9 @@ export const ProjectCard3D = ({ title, description, role, icon, stack, imageUrl,
 
   // 🧪 Indicador discreto para projetos com tradução automática (opcional)
   const knownProjects = [
+    "Opera",
+    "Nuvian",
+    "Catálogo Digital — Exclusive Festas",
     "Sistema de Agendamento para Estúdio de Tatuagem",
     "Portfolio Antigo",
     "Catálogo Nick Festas – Catálogo de Produtos",

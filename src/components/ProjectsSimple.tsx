@@ -5,6 +5,7 @@ import { ProjectCard3D } from './ProjectCard3D';
 import { ScrollReveal } from './ScrollReveal';
 import { getProjects } from '../services/firestore';
 import type { Project } from '../services/firestore';
+import { FEATURED_PROJECTS, mergeFeaturedProjects } from '../data/featuredProjects';
 
 // Função para carregar imagem local baseada no título do projeto
 const getProjectImage = (title: string): string => {
@@ -149,6 +150,24 @@ const PROJECT_PRESENTATION: Record<string, {
   stack: string[];
   order: number;
 }> = {
+  opera: {
+    title: FEATURED_PROJECTS[0].title,
+    description: FEATURED_PROJECTS[0].description,
+    stack: FEATURED_PROJECTS[0].technologies,
+    order: FEATURED_PROJECTS[0].order,
+  },
+  nuvian: {
+    title: FEATURED_PROJECTS[1].title,
+    description: FEATURED_PROJECTS[1].description,
+    stack: FEATURED_PROJECTS[1].technologies,
+    order: FEATURED_PROJECTS[1].order,
+  },
+  'catalogo digital exclusive festas': {
+    title: FEATURED_PROJECTS[2].title,
+    description: FEATURED_PROJECTS[2].description,
+    stack: FEATURED_PROJECTS[2].technologies,
+    order: FEATURED_PROJECTS[2].order,
+  },
   'mini crm': {
     title: 'Mini CRM',
     description: 'Gestão de leads full-stack com pipeline Kanban, dashboard de métricas, importação/exportação em Excel, autenticação e controle de acesso com RLS.',
@@ -195,8 +214,8 @@ const isDeadProjectUrl = (url?: string) => {
 // Fallback exibido se o Firestore estiver indisponível (ex.: build sem as
 // variáveis VITE_FIREBASE_*): a grade nunca fica vazia nem com link morto.
 // Links conferidos em 2026-12-23; o site do Guard (Railway) retornava 404,
-// por isso entra só o repositório. Projetos cadastrados pelo admin (Opera,
-// Nuvian) aparecem normalmente quando o Firestore responde.
+// por isso entra só o repositório. Opera, Nuvian e Exclusive Festas são
+// mesclados a partir de src/data/featuredProjects.ts, com capas locais.
 const FALLBACK_PROJECTS: Project[] = [
   {
     id: 'fallback-mini-crm',
@@ -272,10 +291,14 @@ export const ProjectsSimple = () => {
       setLoading(true);
       setError(null);
       const projectsData = await getProjects();
-      setProjects(projectsData.length > 0 ? projectsData : FALLBACK_PROJECTS);
+      setProjects(
+        mergeFeaturedProjects(
+          projectsData.length > 0 ? projectsData : FALLBACK_PROJECTS,
+        ) as Project[],
+      );
     } catch (err) {
       console.error('Erro ao carregar projetos, usando fallback local:', err);
-      setProjects(FALLBACK_PROJECTS);
+      setProjects(mergeFeaturedProjects(FALLBACK_PROJECTS) as Project[]);
     } finally {
       setLoading(false);
     }
@@ -309,7 +332,7 @@ export const ProjectsSimple = () => {
             <Title>{t('projects.title')}</Title>
           </ScrollReveal>
           <SkeletonGrid aria-label={t('projects.loading')}>
-            {[0, 1, 2, 3].map((item) => (
+            {[0, 1, 2, 3, 4, 5, 6].map((item) => (
               <SkeletonCard key={item} />
             ))}
           </SkeletonGrid>
