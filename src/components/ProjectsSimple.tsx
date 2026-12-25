@@ -156,17 +156,23 @@ const PROJECT_PRESENTATION: Record<string, {
     stack: FEATURED_PROJECTS[0].technologies,
     order: FEATURED_PROJECTS[0].order,
   },
-  nuvian: {
+  'vigia cidade': {
     title: FEATURED_PROJECTS[1].title,
     description: FEATURED_PROJECTS[1].description,
     stack: FEATURED_PROJECTS[1].technologies,
     order: FEATURED_PROJECTS[1].order,
   },
-  'catalogo digital exclusive festas': {
+  nuvian: {
     title: FEATURED_PROJECTS[2].title,
     description: FEATURED_PROJECTS[2].description,
     stack: FEATURED_PROJECTS[2].technologies,
     order: FEATURED_PROJECTS[2].order,
+  },
+  'catalogo digital exclusive festas': {
+    title: FEATURED_PROJECTS[3].title,
+    description: FEATURED_PROJECTS[3].description,
+    stack: FEATURED_PROJECTS[3].technologies,
+    order: FEATURED_PROJECTS[3].order,
   },
   'mini crm': {
     title: 'Mini CRM',
