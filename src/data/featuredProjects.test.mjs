@@ -6,9 +6,9 @@ import { FEATURED_PROJECTS, mergeFeaturedProjects } from './featuredProjects.ts'
 test('cadastra Opera, Nuvian e Exclusive Festas em destaque, nesta ordem', () => {
   assert.deepEqual(
     FEATURED_PROJECTS.map((project) => project.title),
-    ['Opera', 'Nuvian', 'Catálogo Digital — Exclusive Festas'],
+    ['Opera', 'Vigia Cidade', 'Nuvian', 'Catálogo Digital — Exclusive Festas'],
   );
-  assert.deepEqual(FEATURED_PROJECTS.map((project) => project.order), [1, 2, 3]);
+  assert.deepEqual(FEATURED_PROJECTS.map((project) => project.order), [1, 2, 3, 4]);
   assert.ok(FEATURED_PROJECTS.every((project) => project.featured && project.visible));
 });
 
@@ -22,7 +22,7 @@ test('usa imagens locais do projeto, sem depender de upload', () => {
 });
 
 test('Opera, Nuvian e Exclusive Festas usam imagem real do produto, não capa genérica', () => {
-  for (const title of ['Opera', 'Nuvian', 'Catálogo Digital — Exclusive Festas']) {
+  for (const title of ['Opera', 'Vigia Cidade', 'Nuvian', 'Catálogo Digital — Exclusive Festas']) {
     const project = FEATURED_PROJECTS.find((item) => item.title === title);
     const localPath = new URL(`../../public${project.image.split('?')[0]}`, import.meta.url);
     const svg = readFileSync(localPath, 'utf8');
@@ -56,6 +56,7 @@ test('mescla com o Firestore sem duplicar projeto já cadastrado no admin', () =
   const merged = mergeFeaturedProjects(remote);
   assert.deepEqual(merged.map((project) => project.title), [
     'Opera',
+    'Vigia Cidade',
     'Nuvian',
     'Catálogo Digital — Exclusive Festas',
     'Mini CRM',

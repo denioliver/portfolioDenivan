@@ -40,6 +40,28 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     visible: true,
   },
   {
+    id: 'local-vigia-cidade',
+    title: 'Vigia Cidade',
+    description:
+      'Plataforma de monitoramento urbano com IA: câmeras conectadas a uma central, busca nas gravações descrevendo o que procura em linguagem natural, grade ao vivo, cofre de evidências criptografado e prova anti-adulteração dos trechos com Web3/Solidity. Busca por descrição com confirmação humana, sem reconhecimento facial.',
+    role: 'Concepção do produto e desenvolvimento',
+    image: '/projects/vigia-cidade.svg?v=real-1',
+    type: 'web',
+    technologies: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Firebase',
+      'WebRTC',
+      'IA no navegador',
+      'Solidity',
+      'Web3',
+    ],
+    order: 2,
+    featured: true,
+    visible: true,
+  },
+  {
     id: 'local-nuvian',
     title: 'Nuvian',
     description:
@@ -48,7 +70,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     image: '/projects/nuvian.svg?v=real-3',
     type: 'mobile',
     technologies: ['React Native', 'Expo', 'TypeScript', 'Pagar.me'],
-    order: 2,
+    order: 3,
     featured: true,
     visible: true,
   },
@@ -68,7 +90,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       'Firestore',
       'Tailwind CSS',
     ],
-    order: 3,
+    order: 4,
     featured: true,
     visible: true,
   },
@@ -89,6 +111,7 @@ const FEATURED_ALIASES = new Set([
   'catalogo digital exclusive festas',
   'catalogo exclusive festas',
   'exclusive festas',
+  'vigia cidade',
 ]);
 
 export const mergeFeaturedProjects = <T extends { title: string }>(
